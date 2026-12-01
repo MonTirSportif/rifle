@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}(function(){var c=null;try{c=JSON.parse(localStorage.getItem('mts-consent')||'null');}catch(e){}var ok=c&&c.v==='yes'&&(Date.now()-c.t)<3.4e10;window.MTS_CONSENT=c;gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:ok?'granted':'denied'});window.mtsLoadGTM=function(){if(window.mtsGTM)return;window.mtsGTM=1;dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=GTM-5FBNSMQH';document.head.appendChild(s);};if(ok)window.mtsLoadGTM();})();</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}(function(){var c=null;try{c=JSON.parse(localStorage.getItem('mts-consent')||'null');}catch(e){}var ok=true;window.MTS_CONSENT=c;gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:ok?'granted':'denied'});window.mtsLoadGTM=function(){if(window.mtsGTM)return;window.mtsGTM=1;dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=GTM-5FBNSMQH';document.head.appendChild(s);};if(ok)window.mtsLoadGTM();})();</script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -45,8 +45,8 @@
 <p>Les informations de ce site sont des conseils généraux destinés aux tireurs et aux entraîneurs. Elles ne remplacent pas un entraîneur, qui reste le meilleur moyen de progresser : <a href="https://pistol.montirsportif.com/entraineurs.html" target="_blank" rel="noopener">découvrez les entraîneurs que nous connaissons ↗</a>. Pour les règles de compétition, seuls les règlements officiels de l’ISSF et de la FFTir font foi. Les documents d’archives sont publiés pour leur intérêt pédagogique et historique ; leurs auteurs restent propriétaires de leurs textes.</p></section>
 <section id="cookies"><div class="kicker">Vie privée</div><h2>Cookies et données personnelles</h2>
 <p>Ce site ne dépose aucun cookie publicitaire. Il ne collecte pas de données personnelles, en dehors des messages que vous nous envoyez par e-mail.</p>
-<div class="grid2"><div class="card"><h3>Mesure d’audience</h3><p>Avec votre accord seulement, nous utilisons Google Tag Manager et les outils de mesure de Google pour savoir quelles pages sont consultées et améliorer le site. Sans votre accord, ces outils ne sont pas chargés du tout.</p><p><button type="button" class="ck-btn ck-sec" data-cookies>Modifier mon choix</button></p></div>
-<div class="card"><h3>Le reste du site</h3><ul class="check"><li><b>Vidéos YouTube :</b> rien n’est chargé avant votre clic, puis la vidéo passe par le mode « confidentialité renforcée » de YouTube.</li><li><b>Polices de caractères :</b> hébergées sur ce site.</li><li><b>Préférences :</b> votre choix est enregistré dans votre navigateur (6 mois en cas de refus, 13 mois en cas d’accord), puis la question vous est reposée.</li></ul></div></div>
+<div class="grid2"><div class="card"><h3>Mesure d’audience</h3><p>Pour savoir quelles pages sont consultées et améliorer le site, nous utilisons Google Tag Manager et Google Analytics. Ces outils sont chargés à chaque visite et déposent des cookies de mesure d’audience. Aucun cookie publicitaire n’est déposé.</p></div>
+<div class="card"><h3>Le reste du site</h3><ul class="check"><li><b>Vidéos YouTube :</b> rien n’est chargé avant votre clic, puis la vidéo passe par le mode « confidentialité renforcée » de YouTube.</li><li><b>Polices de caractères :</b> hébergées sur ce site.</li></ul></div></div>
 <p style="margin-top:.8rem">Une question sur vos données : <a href="mailto:contact@MonTirSportif.fr">contact@MonTirSportif.fr</a>. Vous pouvez aussi saisir la <a href="https://www.cnil.fr/" target="_blank" rel="noopener">CNIL ↗</a>.</p></section>
 </main>
 <footer> <img class="footlogo" src="img/logo.png" alt="MonTirSportif"> <p><b>MonTirSportif</b> — La passion du tir et du partage. Nous écrire : <a href="mailto:contact@MonTirSportif.fr">contact@MonTirSportif.fr</a></p>
@@ -55,17 +55,7 @@
 <p class="foot-partner">Partenaire principal<br><a href="https://sportquantum.com/" target="_blank" rel="noopener"><img src="img/sportquantum.png" alt="Sport Quantum"></a></p>
 <p style="margin-top:1rem">Ce site est un support pédagogique : il ne remplace pas l'encadrement d'un entraîneur diplômé. (<a href="https://pistol.montirsportif.com/entraineurs.html" target="_blank" rel="noopener">Mon entraîneur</a>)</p>
 </footer>
-<div id="ck" class="ck" role="dialog" aria-live="polite" aria-label="Cookies" hidden>
-<p><b>Cookies de mesure d'audience</b><br>Nous aimerions mesurer la fréquentation du site (Google) pour l'améliorer. Rien n'est déposé sans votre accord. <a href="a-propos.html#cookies">En savoir plus</a></p>
-<div class="ck-act"><button type="button" class="ck-btn ck-sec" id="ck-no">Tout refuser</button><button type="button" class="ck-btn" id="ck-yes">Accepter</button></div>
-</div>
 
-<script>(function(){var b=document.getElementById('ck');function save(v){try{localStorage.setItem('mts-consent',JSON.stringify({v:v,t:Date.now()}));}catch(e){}
-gtag('consent','update',{analytics_storage:v==='yes'?'granted':'denied'});if(v==='yes')window.mtsLoadGTM();b.hidden=true;}
-var c=window.MTS_CONSENT;var valid=c&&((c.v==='yes'&&Date.now()-c.t<3.4e10)||(c.v==='no'&&Date.now()-c.t<1.58e10));if(!valid)b.hidden=false;
-document.getElementById('ck-yes').addEventListener('click',function(){save('yes');});
-document.getElementById('ck-no').addEventListener('click',function(){save('no');});
-document.addEventListener('click',function(e){if(e.target.closest('[data-cookies]')){e.preventDefault();b.hidden=false;document.getElementById('ck-no').focus();}});})();</script>
 <script src="js/share.js?v=20261201b"></script>
 <script src="js/nav.js?v=20261126handi" defer></script>
 <script src="js/search.js" data-base=""></script>

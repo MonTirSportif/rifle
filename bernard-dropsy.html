@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}(function(){var c=null;try{c=JSON.parse(localStorage.getItem('mts-consent')||'null');}catch(e){}var ok=c&&c.v==='yes'&&(Date.now()-c.t)<3.4e10;window.MTS_CONSENT=c;gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:ok?'granted':'denied'});window.mtsLoadGTM=function(){if(window.mtsGTM)return;window.mtsGTM=1;dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=GTM-5FBNSMQH';document.head.appendChild(s);};if(ok)window.mtsLoadGTM();})();</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}(function(){var c=null;try{c=JSON.parse(localStorage.getItem('mts-consent')||'null');}catch(e){}var ok=true;window.MTS_CONSENT=c;gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:ok?'granted':'denied'});window.mtsLoadGTM=function(){if(window.mtsGTM)return;window.mtsGTM=1;dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=GTM-5FBNSMQH';document.head.appendChild(s);};if(ok)window.mtsLoadGTM();})();</script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -41,17 +41,7 @@
 <p class="foot-partner">Partenaire principal<br><a href="https://sportquantum.com/" target="_blank" rel="noopener"><img src="img/sportquantum.png" alt="Sport Quantum"></a></p>
 <p style="margin-top:1rem">Ce site est un support pédagogique : il ne remplace pas l'encadrement d'un entraîneur diplômé. (<a href="https://pistol.montirsportif.com/entraineurs.html" target="_blank" rel="noopener">Mon entraîneur</a>)</p>
 </footer>
-<div id="ck" class="ck" role="dialog" aria-live="polite" aria-label="Cookies" hidden>
-<p><b>Cookies de mesure d'audience</b><br>Nous aimerions mesurer la fréquentation du site (Google) pour l'améliorer. Rien n'est déposé sans votre accord. <a href="a-propos.html#cookies">En savoir plus</a></p>
-<div class="ck-act"><button type="button" class="ck-btn ck-sec" id="ck-no">Tout refuser</button><button type="button" class="ck-btn" id="ck-yes">Accepter</button></div>
-</div>
 
-<script>(function(){var b=document.getElementById('ck');function save(v){try{localStorage.setItem('mts-consent',JSON.stringify({v:v,t:Date.now()}));}catch(e){}
-gtag('consent','update',{analytics_storage:v==='yes'?'granted':'denied'});if(v==='yes')window.mtsLoadGTM();b.hidden=true;}
-var c=window.MTS_CONSENT;var valid=c&&((c.v==='yes'&&Date.now()-c.t<3.4e10)||(c.v==='no'&&Date.now()-c.t<1.58e10));if(!valid)b.hidden=false;
-document.getElementById('ck-yes').addEventListener('click',function(){save('yes');});
-document.getElementById('ck-no').addEventListener('click',function(){save('no');});
-document.addEventListener('click',function(e){if(e.target.closest('[data-cookies]')){e.preventDefault();b.hidden=false;document.getElementById('ck-no').focus();}});})();</script>
 <script src="js/share.js?v=20261201b"></script>
 <script src="js/nav.js?v=20261126handi" defer></script>
 <script src="js/search.js" data-base=""></script>
