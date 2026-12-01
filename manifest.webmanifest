@@ -25,5 +25,19 @@
       "type": "image/png",
       "purpose": "maskable"
     }
+  ],
+  "shortcuts": [
+    {
+      "name": "Les épreuves",
+      "url": "disciplines.html"
+    },
+    {
+      "name": "Sécurité",
+      "url": "securite.html"
+    },
+    {
+      "name": "Questions fréquentes",
+      "url": "questions-frequentes.html"
+    }
   ]
 }
