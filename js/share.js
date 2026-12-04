@@ -1,5 +1,7 @@
 /* MonTirSportif – bouton « Partager » (e-mail, réseaux sociaux, copie du lien) */
 (function () {
+  var EN = /^en\b/i.test(document.documentElement.getAttribute('lang') || '');
+  function L(f, e) { return EN ? e : f; }
   var css = '' +
     '.share-wrap{position:relative;display:inline-block;margin-left:.5rem;vertical-align:middle}' +
     '.share-btn{border:1px solid var(--line,#d5dbe3);background:var(--card,#fff);color:var(--txt,#1b2430);border-radius:99px;padding:.35rem .85rem;font:inherit;font-size:.85rem;cursor:pointer}' +
@@ -42,12 +44,12 @@
     ];
     var wrap = document.createElement('span'); wrap.className = 'share-wrap';
     var btn = document.createElement('button');
-    btn.type = 'button'; btn.className = 'share-btn'; btn.innerHTML = ico('share') + 'Partager';
+    btn.type = 'button'; btn.className = 'share-btn'; btn.innerHTML = ico('share') + L('Partager', 'Share');
     btn.setAttribute('aria-haspopup', 'true'); btn.setAttribute('aria-expanded', 'false');
-    btn.title = 'Partager cette page par e-mail ou sur les réseaux sociaux';
+    btn.title = L('Partager cette page par e-mail ou sur les réseaux sociaux', 'Share this page by email or on social media');
     var menu = document.createElement('div'); menu.className = 'share-menu'; menu.hidden = true; menu.setAttribute('role', 'menu');
     if (navigator.share) {
-      var n = document.createElement('button'); n.type = 'button'; n.innerHTML = '<i>' + ico('device') + '</i>Partager via l’appareil…';
+      var n = document.createElement('button'); n.type = 'button'; n.innerHTML = '<i>' + ico('device') + '</i>' + L('Partager via l’appareil…', 'Share via your device…');
       n.addEventListener('click', function () { navigator.share({ title: title, url: url }).catch(function () {}); close(); });
       menu.appendChild(n);
     }
@@ -58,12 +60,12 @@
       a.addEventListener('click', close);
       menu.appendChild(a);
     });
-    var cp = document.createElement('button'); cp.type = 'button'; cp.innerHTML = '<i>' + ico('copy') + '</i>Copier le lien';
-    var ok = document.createElement('div'); ok.className = 'share-ok'; ok.hidden = true; ok.textContent = 'Lien copié ✓';
+    var cp = document.createElement('button'); cp.type = 'button'; cp.innerHTML = '<i>' + ico('copy') + '</i>' + L('Copier le lien', 'Copy the link');
+    var ok = document.createElement('div'); ok.className = 'share-ok'; ok.hidden = true; ok.textContent = L('Lien copié ✓', 'Link copied ✓');
     cp.addEventListener('click', function () {
       var done = function () { ok.hidden = false; setTimeout(function () { ok.hidden = true; close(); }, 1200); };
-      if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, function () { prompt('Copiez ce lien :', url); });
-      else prompt('Copiez ce lien :', url);
+      if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, function () { prompt(L('Copiez ce lien :', 'Copy this link:'), url); });
+      else prompt(L('Copiez ce lien :', 'Copy this link:'), url);
     });
     menu.appendChild(cp); menu.appendChild(ok);
     function close() { menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); }
@@ -80,7 +82,7 @@
   function addPrint(wrap, pb) {
     var menu = wrap.querySelector('.share-menu'), btn = wrap.querySelector('.share-btn');
     var pr = document.createElement('button'); pr.type = 'button'; pr.setAttribute('role', 'menuitem');
-    pr.innerHTML = '<i><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></i>Imprimer / PDF';
+    pr.innerHTML = '<i><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></i>' + L('Imprimer / PDF', 'Print / PDF');
     pr.addEventListener('click', function () { menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); setTimeout(function () { pb.click(); }, 50); });
     menu.insertBefore(pr, menu.firstChild);
     pb.hidden = true; pb.style.display = 'none';
@@ -101,11 +103,13 @@
 
 /* MonTirSportif – en-tête (logo) et pied de page (liste des sites) des impressions et PDF */
 (function () {
+  var EN = /^en\b/i.test(document.documentElement.getAttribute('lang') || '');
+  function L(f, e) { return EN ? e : f; }
   var me = document.currentScript, base = me ? me.src.replace(/js\/share\.js(\?.*)?$/, '') : '';
   var S = [['pistol', 'Pistolet'], ['rifle', 'Carabine'], ['edt', 'École de tir'], ['handi', 'Handi'], ['club', 'Club'], ['sq', 'SQ'], ['tar', 'TAR'], ['thot', 'Thot'], ['actu', 'Actu']];
   var host = location.hostname, cur = S.filter(function (s) { return host.indexOf(s[0] + '.') === 0; })[0];
-  var head = '<div class="mts-ph"><img src="' + base + 'img/logo.png" alt="MonTirSportif" width="700" height="449"><span>' + (cur ? 'Site ' + cur[1] + ' · ' + cur[0] + '.montirsportif.com' : 'montirsportif.com') + '</span></div>';
-  var foot = '<div class="mts-pf"><b>Les sites MonTirSportif</b> : ' + S.map(function (s) { return s[1] + ' ' + s[0] + '.montirsportif.com'; }).join(' · ') + '</div>';
+  var head = '<div class="mts-ph"><img src="' + base + 'img/logo.png" alt="MonTirSportif" width="700" height="449"><span>' + (cur ? L('Site ' + cur[1], cur[1] + ' site') + ' · ' + cur[0] + '.montirsportif.com' : 'montirsportif.com') + '</span></div>';
+  var foot = '<div class="mts-pf"><b>' + L('Les sites MonTirSportif', 'The MonTirSportif sites') + '</b> : ' + S.map(function (s) { return s[1] + ' ' + s[0] + '.montirsportif.com'; }).join(' · ') + '</div>';
   window.MTS_PRINT = { head: head, foot: foot };
   var st = document.createElement('style');
   st.textContent = '.mts-ph,.mts-pf{display:none}' +

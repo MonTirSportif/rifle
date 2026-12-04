@@ -2,6 +2,9 @@
 (function () {
   if (!('speechSynthesis' in window) || !window.SpeechSynthesisUtterance) return;
   var synth = window.speechSynthesis;
+  var EN = /^en\b/i.test(document.documentElement.getAttribute('lang') || '');
+  function L(f, e) { return EN ? e : f; }
+  var LANG = EN ? 'en' : 'fr', LOC = EN ? /en-GB/i : /fr-FR/i;
   var css = '' +
     '.lis-wrap{position:relative;display:inline-flex;align-items:center;gap:.35rem;margin-left:.5rem;vertical-align:middle;flex-wrap:wrap}' +
     '.lis-btn{border:1px solid var(--line,#d5dbe3);background:var(--card,#fff);color:var(--txt,#1b2430);border-radius:99px;padding:.35rem .85rem;font:inherit;font-size:.85rem;cursor:pointer;display:inline-flex;align-items:center;gap:.35rem}' +
@@ -24,11 +27,11 @@
   var blocks = [], pos = 0, state = 'idle', voice = null, rate = 1, cur = null, btn, ctl, pauseBtn, sel;
 
   function pickVoice() {
-    var vs = synth.getVoices().filter(function (v) { return /^fr(-|_|$)/i.test(v.lang); });
+    var vs = synth.getVoices().filter(function (v) { return new RegExp('^' + LANG + '(-|_|$)', 'i').test(v.lang); });
     if (!vs.length) return null;
-    var pref = [/natural|neural|online/i, /google/i, /amélie|amelie|thomas|denise|henri|audrey|marie/i];
-    for (var i = 0; i < pref.length; i++) { for (var j = 0; j < vs.length; j++) if (pref[i].test(vs[j].name) && /fr-FR/i.test(vs[j].lang)) return vs[j]; }
-    for (var k = 0; k < vs.length; k++) if (/fr-FR/i.test(vs[k].lang)) return vs[k];
+    var pref = EN ? [/natural|neural|online/i, /google/i, /daniel|serena|kate|libby|sonia|ryan|samantha/i] : [/natural|neural|online/i, /google/i, /amélie|amelie|thomas|denise|henri|audrey|marie/i];
+    for (var i = 0; i < pref.length; i++) { for (var j = 0; j < vs.length; j++) if (pref[i].test(vs[j].name) && LOC.test(vs[j].lang)) return vs[j]; }
+    for (var k = 0; k < vs.length; k++) if (LOC.test(vs[k].lang)) return vs[k];
     return vs[0];
   }
   function collect() {
@@ -49,16 +52,16 @@
     if (state !== 'play') return;
     if (pos >= blocks.length) { stop(); return; }
     var b = blocks[pos], u = new SpeechSynthesisUtterance(b.t);
-    u.lang = 'fr-FR'; if (voice) u.voice = voice; u.rate = rate;
+    u.lang = EN ? 'en-GB' : 'fr-FR'; if (voice) u.voice = voice; u.rate = rate;
     u.onend = function () { if (state === 'play') { pos++; speakNext(); } };
     u.onerror = function (e) { if (e.error !== 'interrupted' && e.error !== 'canceled' && state === 'play') { pos++; speakNext(); } };
     mark(b.el); synth.speak(u);
   }
   function setUI() {
     btn.setAttribute('aria-pressed', state === 'idle' ? 'false' : 'true');
-    btn.innerHTML = I.play + (state === 'idle' ? 'Écouter' : 'Écoute en cours');
+    btn.innerHTML = I.play + (state === 'idle' ? L('Écouter', 'Listen') : L('Écoute en cours', 'Listening'));
     ctl.hidden = state === 'idle';
-    pauseBtn.innerHTML = state === 'pause' ? I.play + 'Reprendre' : I.pause + 'Pause';
+    pauseBtn.innerHTML = state === 'pause' ? I.play + L('Reprendre', 'Resume') : I.pause + 'Pause';
   }
   function start(fromEl) {
     synth.cancel(); voice = pickVoice(); blocks = collect(); pos = 0;
@@ -74,13 +77,13 @@
   function build() {
     var wrap = document.createElement('span'); wrap.className = 'lis-wrap';
     btn = document.createElement('button'); btn.type = 'button'; btn.className = 'lis-btn';
-    btn.title = 'Écouter cette page (lecture par la voix de votre appareil ; rien n’est envoyé)';
+    btn.title = L('Écouter cette page (lecture par la voix de votre appareil ; rien n’est envoyé)', 'Listen to this page (read by your device’s voice; nothing is sent)');
     btn.addEventListener('click', function () { if (state === 'idle') start(); else togglePause(); });
     ctl = document.createElement('span'); ctl.className = 'lis-ctl';
     pauseBtn = document.createElement('button'); pauseBtn.type = 'button'; pauseBtn.className = 'lis-btn'; pauseBtn.addEventListener('click', togglePause);
-    var stopBtn = document.createElement('button'); stopBtn.type = 'button'; stopBtn.className = 'lis-btn'; stopBtn.innerHTML = I.stop + 'Arrêter'; stopBtn.addEventListener('click', stop);
-    sel = document.createElement('select'); sel.setAttribute('aria-label', 'Vitesse de lecture');
-    [['0.8', 'Lent'], ['1', 'Normal'], ['1.25', 'Rapide'], ['1.5', 'Très rapide']].forEach(function (o) { var op = document.createElement('option'); op.value = o[0]; op.textContent = o[1]; if (o[0] === '1') op.selected = true; sel.appendChild(op); });
+    var stopBtn = document.createElement('button'); stopBtn.type = 'button'; stopBtn.className = 'lis-btn'; stopBtn.innerHTML = I.stop + L('Arrêter', 'Stop'); stopBtn.addEventListener('click', stop);
+    sel = document.createElement('select'); sel.setAttribute('aria-label', L('Vitesse de lecture', 'Reading speed'));
+    [['0.8', L('Lent', 'Slow')], ['1', 'Normal'], ['1.25', L('Rapide', 'Fast')], ['1.5', L('Très rapide', 'Very fast')]].forEach(function (o) { var op = document.createElement('option'); op.value = o[0]; op.textContent = o[1]; if (o[0] === '1') op.selected = true; sel.appendChild(op); });
     try { var sv = localStorage.getItem('mts-lis-rate'); if (sv) { sel.value = sv; rate = parseFloat(sv) || 1; } } catch (e) {}
     sel.addEventListener('change', function () { rate = parseFloat(sel.value) || 1; try { localStorage.setItem('mts-lis-rate', sel.value); } catch (e) {} if (state === 'play') { synth.cancel(); speakNext(); } });
     ctl.appendChild(pauseBtn); ctl.appendChild(stopBtn); ctl.appendChild(sel);
@@ -101,7 +104,7 @@
     }
     // double-clic sur un titre de section : lire à partir de là
     document.querySelectorAll('main section h2').forEach(function (h) {
-      h.title = h.title || 'Double-cliquez pour écouter à partir d’ici';
+      h.title = h.title || L('Double-cliquez pour écouter à partir d’ici', 'Double-click to listen from here');
       h.addEventListener('dblclick', function () { start(h); });
     });
     if (synth.onvoiceschanged !== undefined) synth.onvoiceschanged = function () { voice = pickVoice(); };
