@@ -313,6 +313,7 @@ function MTS_L(fr, en) { return window.MTS_EN ? en : fr; }
   var base = me ? me.src.replace(/js\/nav\.js(\?.*)?$/, '') : '';
   var S = [
     ['pistol', MTS_L('Pistolet', 'Pistol'), MTS_L('Pistolet ISSF', 'ISSF pistol (in French)'), 'picto-pistolet-fftir.png'],
+    ['prep', MTS_L('Préparation', 'Preparation'), MTS_L('La préparation du tireur', 'Shooter preparation (in French)'), 'picto-prep.png'],
     ['rifle', MTS_L('Carabine', 'Rifle'), MTS_L('Carabine ISSF', 'ISSF rifle'), 'picto-carabine-fftir.png'],
     ['edt', MTS_L('École de tir', 'Shooting School'), MTS_L('Les jeunes de 7 à 14 ans', 'Young shooters aged 7 to 14 (in French)'), 'fftir-ecole-de-tir.png'],
     ['sq', 'SQ', MTS_L('Cible électronique Sport Quantum', 'Sport Quantum electronic target'), 'picto-sq.png'],
@@ -346,7 +347,7 @@ function MTS_L(fr, en) { return window.MTS_EN ? en : fr; }
     for (var i = 0; i < S.length; i++) if (S[i][0] === h) return S[i][0];
     var t = (sw.querySelector('.on') || sw).textContent || '';
     for (var j = 0; j < S.length; j++) if (t.indexOf(S[j][1]) >= 0) return S[j][0];
-    var m = location.pathname.match(/\/(pistol|rifle|edt|sq|thot|tar|handi|club)\//); return m ? m[1] : 'pistol';
+    var m = location.pathname.match(/\/(pistol|prep|rifle|edt|sq|thot|tar|handi|club|actu)\//); return m ? m[1] : 'pistol';
   }
   function build() {
     var sw = document.querySelector('.crumbs .site-sw');
