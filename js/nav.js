@@ -1,13 +1,17 @@
 /* Langue de la page : les pages anglaises (dossier en/, <html lang="en">) affichent l'interface en anglais. */
-window.MTS_EN = /^en\b/i.test(document.documentElement.getAttribute('lang') || '');
-function MTS_L(fr, en) { return window.MTS_EN ? en : fr; }
+window.MTS_LANG = ((/^(en|es)\b/i.exec(document.documentElement.getAttribute('lang') || '') || [''])[0] || 'fr').toLowerCase();
+window.MTS_ES = window.MTS_LANG === 'es';
+/* Les pages espagnoles (dossier es/) suivent le chemin des pages anglaises ; js/i18n-es.js traduit leurs textes. */
+window.MTS_EN = window.MTS_LANG !== 'fr';
+window.MTS_DIR = window.MTS_ES ? 'es/' : 'en/';
+function MTS_L(fr, en) { return window.MTS_ES ? (window.MTS_ESD ? window.MTS_ESD(en) : en) : window.MTS_EN ? en : fr; }
 
 /* MonTirSportif – navigation : menu ☰ sur mobile, fil d'Ariane, bouton « haut de page » */
 (function () {
   var me = document.currentScript || document.querySelector('script[src$="js/nav.js"]');
   var EN = window.MTS_EN;
   var root = me ? me.src.replace(/js\/nav\.js(\?.*)?$/, '') : '';
-  var base = EN && root ? root + 'en/' : root;
+  var base = EN && root ? root + window.MTS_DIR : root;
   var here = location.href.split('#')[0].split('?')[0];
   var key = base && here.indexOf(base) === 0 ? here.slice(base.length) : '';
   if (key === '' || /\/$/.test(key)) key += 'index.html';
@@ -90,6 +94,7 @@ function MTS_L(fr, en) { return window.MTS_EN ? en : fr; }
     'navigation.html': ['Find your way around', 'index.html'],
     'plan-du-site.html': ['Site map', 'navigation.html']
   };
+  if (window.MTS_ES && window.MTS_ESD) for (var _k in T) if (T[_k] && T[_k][0]) T[_k][0] = window.MTS_ESD(T[_k][0]);
   window.MTS_T = T; window.MTS_KEY = key; window.MTS_BASE = base;
 
   var css = '' +
@@ -139,7 +144,7 @@ function MTS_L(fr, en) { return window.MTS_EN ? en : fr; }
     d.className = 'crumbs'; d.setAttribute('role', 'navigation'); d.setAttribute('aria-label', MTS_L("Fil d'Ariane", 'Breadcrumb'));
     /* site où l'on est + changement de site */
     var sw = document.createElement('span'); sw.className = 'site-sw'; sw.setAttribute('role', 'group'); sw.setAttribute('aria-label', MTS_L('Changer de site', 'Change site'));
-    sw.innerHTML = '<span class="on" aria-current="true" title="' + MTS_L('Vous êtes sur le site Carabine', 'You are on the Rifle site') + '"><img class="sw-ico" src="' + rel('img/picto-carabine-fftir.png') + '" alt="">' + MTS_L('Site Carabine', 'Rifle site') + '</span><a href="https://pistol.montirsportif.com/" title="' + MTS_L('Aller sur le site Pistolet', 'Go to the Pistol site (in French)') + '"><img class="sw-ico" src="' + rel('img/picto-pistolet-fftir.png') + '" alt="">' + MTS_L('Pistolet', 'Pistol') + '</a><a href="https://edt.montirsportif.com/" title="' + MTS_L('Aller sur le site École de tir', 'Go to the Shooting School site (in French)') + '"><img class="sw-ico" src="' + rel('img/fftir-ecole-de-tir.png') + '" alt="">' + MTS_L('École de tir', 'Shooting School') + '</a><a href="https://sq.montirsportif.com/' + (EN ? 'en/' : '') + '" title="' + MTS_L('Aller sur SQ (cible électronique Sport Quantum)', 'Go to SQ (Sport Quantum electronic target)') + '"><img class="sw-ico" src="' + rel('img/picto-sq.png') + '" alt="">SQ</a><a href="https://thot.montirsportif.com/" title="' + MTS_L('Aller sur le site Thot', 'Go to the Thot site (in French)') + '"><img class="sw-ico" src="' + rel('img/picto-thot.png') + '" alt="">Thot</a><a href="https://tar.montirsportif.com/" title="' + MTS_L('Aller sur le site TAR (Tir aux Armes Réglementaires)', 'Go to the TAR site (service arms, in French)') + '"><img class="sw-ico" src="' + rel('img/picto-tar-fftir.png') + '" alt="">TAR</a><a href="https://handi.montirsportif.com/" title="' + MTS_L('Aller sur le site Handi (handi-tir et para-tir)', 'Go to the Handi site (para shooting, in French)') + '"><img class="sw-ico" src="' + rel('img/picto-handy.png') + '" alt="">Handi</a><a href="https://club.montirsportif.com/" title="' + MTS_L('Aller sur le site Club (la vie du club)', 'Go to the Club site (in French)') + '"><img class="sw-ico" src="' + rel('img/picto-club.png') + '" alt="">Club</a><a href="https://actu.montirsportif.com/" title="' + MTS_L('Aller sur le site Actu (l’actualité du tir sportif)', 'Go to the Actu site (news, in French)') + '"><img class="sw-ico" src="' + rel('img/picto-actu.png') + '" alt="">Actu</a>';
+    sw.innerHTML = '<span class="on" aria-current="true" title="' + MTS_L('Vous êtes sur le site Carabine', 'You are on the Rifle site') + '"><img class="sw-ico" src="' + rel('img/picto-carabine-fftir.png') + '" alt="">' + MTS_L('Site Carabine', 'Rifle site') + '</span><a href="https://pistol.montirsportif.com/" title="' + MTS_L('Aller sur le site Pistolet', 'Go to the Pistol site (in French)') + '"><img class="sw-ico" src="' + rel('img/picto-pistolet-fftir.png') + '" alt="">' + MTS_L('Pistolet', 'Pistol') + '</a><a href="https://edt.montirsportif.com/" title="' + MTS_L('Aller sur le site École de tir', 'Go to the Shooting School site (in French)') + '"><img class="sw-ico" src="' + rel('img/fftir-ecole-de-tir.png') + '" alt="">' + MTS_L('École de tir', 'Shooting School') + '</a><a href="https://sq.montirsportif.com/' + (EN ? window.MTS_DIR : '') + '" title="' + MTS_L('Aller sur SQ (cible électronique Sport Quantum)', 'Go to SQ (Sport Quantum electronic target)') + '"><img class="sw-ico" src="' + rel('img/picto-sq.png') + '" alt="">SQ</a><a href="https://thot.montirsportif.com/" title="' + MTS_L('Aller sur le site Thot', 'Go to the Thot site (in French)') + '"><img class="sw-ico" src="' + rel('img/picto-thot.png') + '" alt="">Thot</a><a href="https://tar.montirsportif.com/" title="' + MTS_L('Aller sur le site TAR (Tir aux Armes Réglementaires)', 'Go to the TAR site (service arms, in French)') + '"><img class="sw-ico" src="' + rel('img/picto-tar-fftir.png') + '" alt="">TAR</a><a href="https://handi.montirsportif.com/" title="' + MTS_L('Aller sur le site Handi (handi-tir et para-tir)', 'Go to the Handi site (para shooting, in French)') + '"><img class="sw-ico" src="' + rel('img/picto-handy.png') + '" alt="">Handi</a><a href="https://club.montirsportif.com/" title="' + MTS_L('Aller sur le site Club (la vie du club)', 'Go to the Club site (in French)') + '"><img class="sw-ico" src="' + rel('img/picto-club.png') + '" alt="">Club</a><a href="https://actu.montirsportif.com/" title="' + MTS_L('Aller sur le site Actu (l’actualité du tir sportif)', 'Go to the Actu site (news, in French)') + '"><img class="sw-ico" src="' + rel('img/picto-actu.png') + '" alt="">Actu</a>';
     d.appendChild(sw);
     var s0 = document.createElement('span'); s0.className = 'sep'; s0.textContent = '›'; d.appendChild(s0);
     chain.forEach(function (c, i) {
@@ -249,17 +254,24 @@ function MTS_L(fr, en) { return window.MTS_EN ? en : fr; }
   /* ---------- Choix de la langue (FR / EN), si la page existe dans l'autre langue ---------- */
   function langSw() {
     var bar = document.querySelector('header .bar');
-    if (!bar || bar.querySelector('.lang-sw') || !document.querySelector('link[rel="alternate"][hreflang="' + (EN ? 'fr' : 'en') + '"]')) return;
-    var other = (EN ? root : root + 'en/') + (key === 'index.html' ? '' : key);
-    var d = document.createElement('span'); d.className = 'lang-sw'; d.setAttribute('role', 'group'); d.setAttribute('aria-label', MTS_L('Langue', 'Language'));
+    if (!bar || bar.querySelector('.lang-sw')) return;
+    var cur = window.MTS_LANG || 'fr';
+    var has = function (l) { return l === cur || !!document.querySelector('link[rel="alternate"][hreflang="' + l + '"]'); };
+    var page = key === 'index.html' ? '' : key;
     var FFR = '<svg viewBox="0 0 3 2" aria-hidden="true"><rect width="1" height="2" fill="#002654"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ce1126"/></svg>';
     var FGB = '<svg viewBox="0 0 60 40" preserveAspectRatio="none" aria-hidden="true"><clipPath id="mts-gb"><path d="M30,20 h30 v20 z v20 h-30 z h-30 v-20 z v-20 h30 z"/></clipPath><path d="M0,0 v40 h60 v-40 z" fill="#012169"/><path d="M0,0 L60,40 M60,0 L0,40" stroke="#fff" stroke-width="8"/><path d="M0,0 L60,40 M60,0 L0,40" clip-path="url(#mts-gb)" stroke="#C8102E" stroke-width="5"/><path d="M30,0 v40 M0,20 h60" stroke="#fff" stroke-width="12"/><path d="M30,0 v40 M0,20 h60" stroke="#C8102E" stroke-width="7"/></svg>';
-    var fr = EN ? '<a href="' + other + '" hreflang="fr" lang="fr" title="Version française" aria-label="Version française">' + FFR + '</a>' : '<span aria-current="true" title="Français" aria-label="Français">' + FFR + '</span>';
-    var en = EN ? '<span aria-current="true" title="English" aria-label="English">' + FGB + '</span>' : '<a href="' + other + '" hreflang="en" lang="en" title="English version" aria-label="English version">' + FGB + '</a>';
-    d.innerHTML = fr + en;
+    var FES = '<svg viewBox="0 0 3 2" aria-hidden="true"><rect width="3" height="2" fill="#AA151B"/><rect y=".5" width="3" height="1" fill="#F1BF00"/></svg>';
+    var L = [['fr', 'Français', 'Version française', FFR], ['en', 'English', 'English version', FGB], ['es', 'Español', 'Versión en español', FES]].filter(function (x) { return has(x[0]); });
+    if (L.length < 2) return;
+    var d = document.createElement('span'); d.className = 'lang-sw'; d.setAttribute('role', 'group'); d.setAttribute('aria-label', MTS_L('Langue', 'Language'));
+    d.innerHTML = L.map(function (x) {
+      if (x[0] === cur) return '<span aria-current="true" title="' + x[1] + '" aria-label="' + x[1] + '">' + x[3] + '</span>';
+      return '<a href="' + root + (x[0] === 'fr' ? '' : x[0] + '/') + page + '" hreflang="' + x[0] + '" lang="' + x[0] + '" title="' + x[2] + '" aria-label="' + x[2] + '">' + x[3] + '</a>';
+    }).join('');
     d.addEventListener('click', function (e) { var a = e.target.closest('a'); if (a && location.hash) { e.preventDefault(); location.href = a.href + location.hash; } });
     bar.insertBefore(d, bar.querySelector('.srch-btn') || null);
   }
+
   function init() { crumbs(); burger(); totop(); sommMore(); langSw(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
@@ -361,11 +373,11 @@ function MTS_L(fr, en) { return window.MTS_EN ? en : fr; }
     var dd = document.createElement('span'); dd.className = 'site-dd';
     var id = 'site-dd-list';
     var h = '<button type="button" aria-haspopup="true" aria-expanded="false" aria-controls="' + id + '" title="' + MTS_L('Changer de site MonTirSportif', 'Change MonTirSportif site') + '">' +
-      '<img class="sw-ico" src="' + base + 'img/' + c[3] + '" alt="">' + MTS_L('Site ', '') + c[1] + MTS_L('', ' site') + '<span class="caret" aria-hidden="true">▾</span></button><ul id="' + id + '" hidden aria-label="' + MTS_L('Les sites MonTirSportif', 'MonTirSportif sites') + '">';
+      '<img class="sw-ico" src="' + base + 'img/' + c[3] + '" alt="">' + (window.MTS_ES ? 'Sitio ' : MTS_L('Site ', '')) + c[1] + (window.MTS_ES ? '' : MTS_L('', ' site')) + '<span class="caret" aria-hidden="true">▾</span></button><ul id="' + id + '" hidden aria-label="' + MTS_L('Les sites MonTirSportif', 'MonTirSportif sites') + '">';
     S.forEach(function (s) {
       var inner = '<img class="sw-ico" src="' + base + 'img/' + s[3] + '" alt=""><span>' + s[1] + '<small>' + s[2] + '</small></span>';
       h += s[0] === cur ? '<li><span class="cur" aria-current="true">' + inner + '<span class="ok" aria-hidden="true">✓</span></span></li>'
-                        : '<li><a href="https://' + s[0] + '.montirsportif.com/' + (window.MTS_EN && /^(sq|rifle)$/.test(s[0]) ? 'en/' : '') + '">' + inner + '</a></li>';
+                        : '<li><a href="https://' + s[0] + '.montirsportif.com/' + (window.MTS_EN && /^(sq|rifle)$/.test(s[0]) ? window.MTS_DIR : '') + '">' + inner + '</a></li>';
     });
     dd.innerHTML = h + '</ul>';
     sw.dataset.dd = '1'; sw.parentNode.replaceChild(dd, sw);
