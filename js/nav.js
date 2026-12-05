@@ -11,7 +11,7 @@ function MTS_L(fr, en) { return window.MTS_EN ? en : fr; }
   var here = location.href.split('#')[0].split('?')[0];
   var key = base && here.indexOf(base) === 0 ? here.slice(base.length) : '';
   if (key === '' || /\/$/.test(key)) key += 'index.html';
-  function rel(p) { return (/^(img|css|js|fonts)\//.test(p) || p === 'c-est-nouveau.html' ? root : base) + p; }
+  function rel(p) { return (/^(img|css|js|fonts)\//.test(p) ? root : base) + p; }
 
   var P = {
     menu: '<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>',
@@ -58,6 +58,8 @@ function MTS_L(fr, en) { return window.MTS_EN ? en : fr; }
     'plan-du-site.html': ['Plan du site', 'navigation.html']
   };
   if (EN) T = {
+    'ma-categorie.html': ['What is my category?', 'index.html'],
+    'c-est-nouveau.html': ['What’s new', 'index.html'],
     'index.html': ['Home', null],
     'la-position-debout.html': ['The standing position', 'index.html#themes'],
     'la-position-couche.html': ['The prone position', 'index.html#themes'],
@@ -186,7 +188,7 @@ function MTS_L(fr, en) { return window.MTS_EN ? en : fr; }
     });
     h(MTS_L('Se repérer', 'Find your way'));
     add(rel('navigation.html'), ico('compass') + MTS_L('Naviguer dans le site', 'Find your way around'));
-    add(rel('c-est-nouveau.html'), ico('star') + MTS_L("C'est nouveau", 'What’s new (in French)'));
+    add(rel('c-est-nouveau.html'), ico('star') + MTS_L("C'est nouveau", 'What’s new'));
     add(rel('plan-du-site.html'), ico('map') + MTS_L('Plan du site', 'Site map'));
     h(MTS_L('Aussi chez MonTirSportif', 'More from MonTirSportif'));
     var rp = add('https://pistol.montirsportif.com/', MTS_L('Le site Pistolet ↗', 'The Pistol site (in French) ↗')); rp.target = '_blank'; rp.rel = 'noopener';
