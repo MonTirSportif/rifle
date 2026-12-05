@@ -118,11 +118,12 @@ function MTS_L(fr, en) { return window.MTS_EN ? en : fr; }
     'body.mnav-open{overflow:hidden}' +
     '@media print{.crumbs,.burger,.mnav,.totop{display:none!important}}' +
     /* choix de la langue */
-    '.lang-sw{display:inline-flex;align-items:center;flex:none;height:38px;margin-left:.4rem;border:1px solid var(--line,#d5dbe3);border-radius:99px;overflow:hidden;background:var(--card,#fff);font-size:.82rem;font-weight:600}' +
-    '.lang-sw>*{padding:0 .6rem;height:100%;display:inline-flex;align-items:center;color:var(--mut,#5a6676);text-decoration:none}' +
-    '.lang-sw>[aria-current]{background:var(--txt,#1b2430);color:#fff}.lang-sw a:hover{color:var(--acc,#e0601f)}' +
-    'html.mts-big .lang-sw{height:46px}@media print{.lang-sw{display:none!important}}' +
-    '@media(max-width:430px){.lang-sw>[aria-current]{display:none}.lang-sw{margin-left:.25rem}}';
+    '.lang-sw{display:inline-flex;align-items:center;gap:.35rem;flex:none;height:38px;margin-left:.4rem}' +
+    '.lang-sw>*{display:inline-flex;width:30px;height:20px;border-radius:3px;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.18);opacity:.45;filter:saturate(.6);transition:opacity .15s,filter .15s,transform .15s}' +
+    '.lang-sw>[aria-current]{opacity:1;filter:none;box-shadow:0 0 0 2px var(--acc,#e0601f)}' +
+    '.lang-sw a:hover,.lang-sw a:focus-visible{opacity:1;filter:none;transform:scale(1.08)}.lang-sw svg{width:100%;height:100%;display:block}' +
+    'html.mts-big .lang-sw>*{width:38px;height:26px}@media print{.lang-sw{display:none!important}}' +
+    '@media(max-width:430px){.lang-sw>[aria-current]{display:none}.lang-sw{margin-left:.25rem}.lang-sw>a{opacity:1;filter:none}}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   /* ---------- Fil d'Ariane + bouton Retour vers la page parente ---------- */
@@ -249,8 +250,10 @@ function MTS_L(fr, en) { return window.MTS_EN ? en : fr; }
     if (!bar || bar.querySelector('.lang-sw') || !document.querySelector('link[rel="alternate"][hreflang="' + (EN ? 'fr' : 'en') + '"]')) return;
     var other = (EN ? root : root + 'en/') + (key === 'index.html' ? '' : key);
     var d = document.createElement('span'); d.className = 'lang-sw'; d.setAttribute('role', 'group'); d.setAttribute('aria-label', MTS_L('Langue', 'Language'));
-    var fr = EN ? '<a href="' + other + '" hreflang="fr" lang="fr" title="Version française">FR</a>' : '<span aria-current="true" title="Français">FR</span>';
-    var en = EN ? '<span aria-current="true" title="English">EN</span>' : '<a href="' + other + '" hreflang="en" lang="en" title="English version">EN</a>';
+    var FFR = '<svg viewBox="0 0 3 2" aria-hidden="true"><rect width="1" height="2" fill="#002654"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ce1126"/></svg>';
+    var FGB = '<svg viewBox="0 0 60 40" preserveAspectRatio="none" aria-hidden="true"><clipPath id="mts-gb"><path d="M30,20 h30 v20 z v20 h-30 z h-30 v-20 z v-20 h30 z"/></clipPath><path d="M0,0 v40 h60 v-40 z" fill="#012169"/><path d="M0,0 L60,40 M60,0 L0,40" stroke="#fff" stroke-width="8"/><path d="M0,0 L60,40 M60,0 L0,40" clip-path="url(#mts-gb)" stroke="#C8102E" stroke-width="5"/><path d="M30,0 v40 M0,20 h60" stroke="#fff" stroke-width="12"/><path d="M30,0 v40 M0,20 h60" stroke="#C8102E" stroke-width="7"/></svg>';
+    var fr = EN ? '<a href="' + other + '" hreflang="fr" lang="fr" title="Version française" aria-label="Version française">' + FFR + '</a>' : '<span aria-current="true" title="Français" aria-label="Français">' + FFR + '</span>';
+    var en = EN ? '<span aria-current="true" title="English" aria-label="English">' + FGB + '</span>' : '<a href="' + other + '" hreflang="en" lang="en" title="English version" aria-label="English version">' + FGB + '</a>';
     d.innerHTML = fr + en;
     d.addEventListener('click', function (e) { var a = e.target.closest('a'); if (a && location.hash) { e.preventDefault(); location.href = a.href + location.hash; } });
     bar.insertBefore(d, bar.querySelector('.srch-btn') || null);
