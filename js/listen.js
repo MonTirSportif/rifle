@@ -2,10 +2,11 @@
 (function () {
   if (!('speechSynthesis' in window) || !window.SpeechSynthesisUtterance) return;
   var synth = window.speechSynthesis;
-  var EN = /^(en|es)\b/i.test(document.documentElement.getAttribute('lang') || '');
+  var EN = /^(en|es|de)\b/i.test(document.documentElement.getAttribute('lang') || '');
   function L(f, e) { return EN ? e : f; }
   var ES = /^es\b/i.test(document.documentElement.getAttribute('lang') || '');
-  var LANG = ES ? 'es' : EN ? 'en' : 'fr', LOC = ES ? /es-ES/i : EN ? /en-GB/i : /fr-FR/i;
+  var DE = /^de\b/i.test(document.documentElement.getAttribute('lang') || '');
+  var LANG = DE ? 'de' : ES ? 'es' : EN ? 'en' : 'fr', LOC = DE ? /de-DE/i : ES ? /es-ES/i : EN ? /en-GB/i : /fr-FR/i;
   var css = '' +
     '.lis-wrap{position:relative;display:inline-flex;align-items:center;gap:.35rem;margin-left:.5rem;vertical-align:middle;flex-wrap:wrap}' +
     '.lis-btn{border:1px solid var(--line,#d5dbe3);background:var(--card,#fff);color:var(--txt,#1b2430);border-radius:99px;padding:.35rem .85rem;font:inherit;font-size:.85rem;cursor:pointer;display:inline-flex;align-items:center;gap:.35rem}' +

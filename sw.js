@@ -1,6 +1,6 @@
 /* MonTirSportif – site Carabine : fonctionnement hors connexion (application installable).
    À chaque modification importante du site, augmenter VERSION pour que les téléphones récupèrent la nouvelle version. */
-var VERSION = 'mts-rifle-2026-12-04en-fl-es';
+var VERSION = 'mts-rifle-2026-12-04en-fl-es-de';
 var PRECACHE = [
   "./",
   "a-propos.html",
@@ -34,6 +34,7 @@ var PRECACHE = [
   "tir-et-sante.html",
   "offline.html",
   "en/offline.html",
+  "de/offline.html",
   "es/offline.html",
   "css/site.css?v=20261124b",
   "fonts/barlow-condensed-latin-600-normal.woff2",
@@ -93,7 +94,7 @@ self.addEventListener('fetch', function (e) {
       if (res.ok) { var copy = res.clone(); caches.open(VERSION).then(function (c) { c.put(req, copy); }); }
       return res;
     }).catch(function () {
-      return fromCache(req).then(function (r) { return r || caches.match(url.pathname.indexOf('/es/') >= 0 ? 'es/offline.html' : url.pathname.indexOf('/en/') >= 0 ? 'en/offline.html' : 'offline.html'); });
+      return fromCache(req).then(function (r) { return r || caches.match(url.pathname.indexOf('/es/') >= 0 ? 'es/offline.html' : url.pathname.indexOf('/de/') >= 0 ? 'de/offline.html' : url.pathname.indexOf('/en/') >= 0 ? 'en/offline.html' : 'offline.html'); });
     }));
     return;
   }
