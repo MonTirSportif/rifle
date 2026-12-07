@@ -2,11 +2,12 @@
 (function () {
   if (!('speechSynthesis' in window) || !window.SpeechSynthesisUtterance) return;
   var synth = window.speechSynthesis;
-  var EN = /^(en|es|de)\b/i.test(document.documentElement.getAttribute('lang') || '');
+  var EN = /^(en|es|de|it)\b/i.test(document.documentElement.getAttribute('lang') || '');
   function L(f, e) { return EN ? e : f; }
   var ES = /^es\b/i.test(document.documentElement.getAttribute('lang') || '');
+  var IT = /^it\b/i.test(document.documentElement.getAttribute('lang') || '');
   var DE = /^de\b/i.test(document.documentElement.getAttribute('lang') || '');
-  var LANG = DE ? 'de' : ES ? 'es' : EN ? 'en' : 'fr', LOC = DE ? /de-DE/i : ES ? /es-ES/i : EN ? /en-GB/i : /fr-FR/i;
+  var LANG = IT ? 'it' : DE ? 'de' : ES ? 'es' : EN ? 'en' : 'fr', LOC = IT ? /it-IT/i : DE ? /de-DE/i : ES ? /es-ES/i : EN ? /en-GB/i : /fr-FR/i;
   var css = '' +
     '.lis-wrap{position:relative;display:inline-flex;align-items:center;gap:.35rem;margin-left:.5rem;vertical-align:middle;flex-wrap:wrap}' +
     '.lis-btn{border:1px solid var(--line,#d5dbe3);background:var(--card,#fff);color:var(--txt,#1b2430);border-radius:99px;padding:.35rem .85rem;font:inherit;font-size:.85rem;cursor:pointer;display:inline-flex;align-items:center;gap:.35rem}' +
@@ -54,7 +55,7 @@
     if (state !== 'play') return;
     if (pos >= blocks.length) { stop(); return; }
     var b = blocks[pos], u = new SpeechSynthesisUtterance(b.t);
-    u.lang = ES ? 'es-ES' : EN ? 'en-GB' : 'fr-FR'; if (voice) u.voice = voice; u.rate = rate;
+    u.lang = IT ? 'it-IT' : (typeof DE !== 'undefined' && DE) ? 'de-DE' : ES ? 'es-ES' : EN ? 'en-GB' : 'fr-FR'; if (voice) u.voice = voice; u.rate = rate;
     u.onend = function () { if (state === 'play') { pos++; speakNext(); } };
     u.onerror = function (e) { if (e.error !== 'interrupted' && e.error !== 'canceled' && state === 'play') { pos++; speakNext(); } };
     mark(b.el); synth.speak(u);

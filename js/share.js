@@ -1,6 +1,6 @@
 /* MonTirSportif – bouton « Partager » (e-mail, réseaux sociaux, copie du lien) */
 (function () {
-  var EN = /^(en|es|de)\b/i.test(document.documentElement.getAttribute('lang') || '');
+  var EN = /^(en|es|de|it)\b/i.test(document.documentElement.getAttribute('lang') || '');
   function L(f, e) { return EN ? e : f; }
   var css = '' +
     '.share-wrap{position:relative;display:inline-block;margin-left:.5rem;vertical-align:middle}' +
@@ -103,7 +103,7 @@
 
 /* MonTirSportif – en-tête (logo) et pied de page (liste des sites) des impressions et PDF */
 (function () {
-  var EN = /^(en|es|de)\b/i.test(document.documentElement.getAttribute('lang') || '');
+  var EN = /^(en|es|de|it)\b/i.test(document.documentElement.getAttribute('lang') || '');
   function L(f, e) { return EN ? e : f; }
   var me = document.currentScript, base = me ? me.src.replace(/js\/share\.js(\?.*)?$/, '') : '';
   var S = [['pistol', 'Pistolet'], ['rifle', 'Carabine'], ['edt', 'École de tir'], ['handi', 'Handi'], ['club', 'Club'], ['sq', 'SQ'], ['tar', 'TAR'], ['thot', 'Thot'], ['actu', 'Actu']];

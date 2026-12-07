@@ -1,7 +1,7 @@
 (function(){
 /* MonTirSportif – recherche : ce site d'abord, puis les autres sites MonTirSportif */
 var SELF="rifle";
-var EN=/^(en|es|de)\b/i.test(document.documentElement.getAttribute("lang")||"");function L(f,e){return EN?e:f;}
+var EN=/^(en|es|de|it)\b/i.test(document.documentElement.getAttribute("lang")||"");function L(f,e){return EN?e:f;}
 var SITES=[["pistol",L("Pistolet","Pistol")],["prep",L("Préparation","Preparation")],["rifle",L("Carabine","Rifle")],["edt",L("École de tir","Shooting School")],["sq","SQ"],["thot","Thot"],["tar","TAR"],["handi","Handi"],["club","Club"],["actu","Actu"]];
 var s=document.currentScript,base=(s&&s.getAttribute("data-base"))||"",ixf=(s&&s.getAttribute("data-index"))||"js/search-index.js",idx=null,loading=false,sel=-1,other=null,otherLoading=false,otherFail=0;
 var btn=document.getElementById("srch-btn");if(!btn)return;
