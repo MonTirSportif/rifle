@@ -211,31 +211,31 @@ html.mts-big #annonce-app #an .chart text{font-size:12px}
 (function(){
 'use strict';
 /* Cartons ISSF (règle 6.3.4) : diamètres en mm, card = côté visible du carton, inner = 10 intérieur, lw = épaisseur des cercles */
-var T={p10:{n:'10 m pistol',ten:11.5,step:16,black:59.5,last:1,cal:4.5,card:170,inner:5,lw:0.2},
-       p50:{n:'25 m precision / 50 m pistol',ten:50,step:50,black:200,last:1,cal:5.6,card:550,inner:25,lw:0.5},
-       vo:{n:'25 m rapid fire pistol',ten:100,step:80,black:500,last:5,cal:5.6,card:550,inner:50,lw:1},
-       c10:{n:'10 m rifle',ten:0.5,step:5,black:30.5,last:1,cal:4.5,card:80,inner:0,lw:0.15},
-       c50:{n:'50 m rifle',ten:10.4,step:16,black:112.4,last:1,cal:5.6,card:250,inner:5,lw:0.25}};
-var LV={1:'High or low',2:'High, low, left or right',3:'Quarter of the target',4:'Clock position',5:'Clock position and value'};
-var RULE={1:"Correct if the impact is on the same side (high or low) as the call.",
- 2:"Correct if the impact goes in the same main direction (high, low, left or right).",
- 3:"Correct if the impact is in the same quarter of the target (top left, top right…).",
- 4:"Correct if the impact is within one hour of the call (call “9 o’clock”: from 8 to 10 o’clock).",
- 5:"Correct if the impact is within one hour of the call and within one point."};
-var TAGS={bon:'Good release',doigt:'Jerked trigger',poignet:'Wrist',regard:'Eye moved',tenue:'No hold',serrage:'Grip squeeze',bois:'Stiff finger',bras:'Arm unstable',corps:'Body unstable',nsp:'Unclear feeling'};
+var T={p10:{n:'Luftpistole 10 m',ten:11.5,step:16,black:59.5,last:1,cal:4.5,card:170,inner:5,lw:0.2},
+       p50:{n:'Präzision 25 m / Freie Pistole 50 m',ten:50,step:50,black:200,last:1,cal:5.6,card:550,inner:25,lw:0.5},
+       vo:{n:'Schnellfeuerpistole 25 m',ten:100,step:80,black:500,last:5,cal:5.6,card:550,inner:50,lw:1},
+       c10:{n:'Luftgewehr 10 m',ten:0.5,step:5,black:30.5,last:1,cal:4.5,card:80,inner:0,lw:0.15},
+       c50:{n:'KK-Gewehr 50 m',ten:10.4,step:16,black:112.4,last:1,cal:5.6,card:250,inner:5,lw:0.25}};
+var LV={1:'Hoch oder tief',2:'Hoch, tief, links oder rechts',3:'Viertel der Scheibe',4:'Uhrzeitposition',5:'Uhrzeitposition und Wert'};
+var RULE={1:"Richtig, wenn der Treffer auf derselben Seite (hoch oder tief) wie die Ansage liegt.",
+ 2:"Richtig, wenn der Treffer in dieselbe Hauptrichtung geht (hoch, tief, links oder rechts).",
+ 3:"Richtig, wenn der Treffer im selben Viertel der Scheibe liegt (oben links, oben rechts…).",
+ 4:"Richtig, wenn der Treffer innerhalb einer Stunde von der Ansage liegt (Ansage „9 Uhr“: von 8 bis 10 Uhr).",
+ 5:"Richtig, wenn der Treffer innerhalb einer Stunde und eines Rings von der Ansage liegt."};
+var TAGS={bon:'Gute Schussabgabe',doigt:'Abzug gerissen',poignet:'Handgelenk',regard:'Auge bewegt',tenue:'Kein Nachhalten',serrage:'Griff zugedrückt',bois:'Steifer Finger',bras:'Arm instabil',corps:'Körper instabil',nsp:'Unklares Gefühl'};
 /* précision : tolérance en heures (direction) et en points (valeur) */
-var PD={3:'within 3 hours',2:'within 2 hours',1:'within 1 hour',0:'exact hour'};
-var PV={3:'within 3 points',2:'within 2 points',1:'within 1 point',0:'exact value'};
+var PD={3:'innerhalb von 3 Stunden',2:'innerhalb 2 Stunden',1:'innerhalb 1 Stunde',0:'genaue Stunde'};
+var PV={3:'innerhalb von 3 Ringen',2:'innerhalb 2 Ringen',1:'innerhalb 1 Rings',0:'genauer Wert'};
 function pdv(x,d){return x==null?d:x}
 function plural(n,u){return n+' '+u+(n>1?'s':'')}
 function rule(l,pd,pv){
   if(l<4) return RULE[l];
   var a=9,lo=(a-pd+11)%12+1,hi=(a+pd-1)%12+1;
-  var dir=pd===0?"at the same hour as the call (call “9 o’clock”: 9 o’clock)":"within "+plural(pd,'hour')+" of the call (call “9 o’clock”: from "+lo+" to "+hi+" o’clock)";
-  if(l===4) return 'Correct if the impact is '+dir+'.';
-  return 'Correct if the impact is '+dir+', and '+(pv===0?'of the same value as called':'within '+plural(pv,'point')+' of the called value')+'.';
+  var dir=pd===0?"zur selben Stunde wie die Ansage (Ansage „9 Uhr“: 9 Uhr)":"höchstens "+plural(pd,'hour')+" of the call (call “9 o’clock”: from "+lo+" to "+hi+" o’clock)";
+  if(l===4) return 'Richtig, wenn der Treffer '+dir+'.';
+  return 'Richtig, wenn der Treffer '+dir+', und '+(pv===0?'den angesagten Wert hat':'höchstens '+plural(pv,'point')+' vom angesagten Wert abweicht')+'.';
 }
-function precTxt(o){return o.l>=4?' · direction '+PD[pdv(o.pd,1)]+(o.l===5?', value '+PV[pdv(o.pv,1)]:''):''}
+function precTxt(o){return o.l>=4?' · Richtung '+PD[pdv(o.pd,1)]+(o.l===5?', Wert '+PV[pdv(o.pv,1)]:''):''}
 var $=function(i){return document.getElementById(i)};
 function get(k,d){try{var x=localStorage.getItem(k);return x===null?d:JSON.parse(x)}catch(e){return d}}
 function set(k,x){try{localStorage.setItem(k,JSON.stringify(x))}catch(e){}}
@@ -261,7 +261,7 @@ function hour(p){var a=Math.atan2(p.x,p.y)*180/Math.PI;if(a<0)a+=360;var h=Math.
 function hdiff(a,b){var d=Math.abs(a-b)%12;return Math.min(d,12-d)}
 function dir4(p){return Math.abs(p.x)>Math.abs(p.y)?(p.x>0?'right':'left'):(p.y>0?'high':'low')}
 function quad(p){return (p.y>=0?'top':'bottom')+' '+(p.x>=0?'right':'left')}
-function desc(p,l){if(!p)return '—';var v=val(p);if(v===10)return '10 (centre)';
+function desc(p,l){if(!p)return '—';var v=val(p);if(v===10)return '10 (Mitte)';
   if(l<=1)return (p.y>=0?'high':'low')+' · '+v;if(l===2)return dir4(p)+' · '+v;if(l===3)return quad(p)+' · '+v;return v+' at '+hour(p)+' o’clock'}
 /* flèche de direction (depuis le centre) pour le tableau */
 function arrow(p,col){if(!p)return '';var a=Math.atan2(p.x,p.y)*180/Math.PI;
@@ -304,8 +304,8 @@ function draw(){var c=C(),k=100/Rview(),h='<rect x="-110" y="-110" width="220" h
   if(pend&&!pend.none){var pp={x:px(pend.x),y:-px(pend.y)};h+='<circle cx="'+pp.x+'" cy="'+pp.y+'" r="'+(4*z)+'" fill="rgba(224,96,31,.25)" stroke="#e0601f" stroke-width="'+(1.4*z)+'"/><text x="'+(pp.x+5*z)+'" y="'+(pp.y-4*z)+'" font-size="'+(6*z)+'" font-weight="700" fill="#e0601f" stroke="#fff" stroke-width="'+(.5*z)+'" paint-order="stroke">A</text>';}
   sv.innerHTML=h;
   var st=$('anStep');
-  if(pend){st.className='step imp';st.textContent='Shot no. '+(cur.shots.length+1)+' · 2. Look at the target and tap the real impact';}
-  else{st.className='step';st.textContent='Shot no. '+(cur.shots.length+1)+' · 1. Without looking at the target, tap your call';}
+  if(pend){st.className='step imp';st.textContent='Schuss Nr. '+(cur.shots.length+1)+' · 2. Auf die Scheibe schauen und den echten Treffer antippen';}
+  else{st.className='step';st.textContent='Schuss Nr. '+(cur.shots.length+1)+' · 1. Ohne auf die Scheibe zu schauen, deine Ansage antippen';}
   $('anNoA').hidden=!!pend;
 }
 sv.addEventListener('click',function(e){var p=sv.createSVGPoint();p.x=e.clientX;p.y=e.clientY;var q=p.matrixTransform(sv.getScreenCTM().inverse());
@@ -315,7 +315,7 @@ sv.addEventListener('click',function(e){var p=sv.createSVGPoint();p.x=e.clientX;
 $('anNoA').addEventListener('click',function(){pend={none:true};draw();});
 $('anUndo').addEventListener('click',function(){if(pend){pend=null}else{cur.shots.pop();save()}render();});
 /* grand affichage : réglage commun à tous les sites (js/nav.js) */
-function applyBig(){big=document.documentElement.classList.contains('mts-big');$('anBig').setAttribute('aria-pressed',big);$('anBig').textContent=big?'🔍 Normal display':'🔍 Large display';draw()}
+function applyBig(){big=document.documentElement.classList.contains('mts-big');$('anBig').setAttribute('aria-pressed',big);$('anBig').textContent=big?'🔍 Normale Anzeige':'🔍 Große Anzeige';draw()}
 $('anBig').addEventListener('click',function(){if(window.mtsBig)window.mtsBig.set(!big);else{document.documentElement.classList.toggle('mts-big');applyBig()}});
 document.addEventListener('mts-big',applyBig);
 document.addEventListener('DOMContentLoaded',function(){try{if(localStorage.getItem('mts-annonce-big')==='true'&&localStorage.getItem('mts-big')===null&&window.mtsBig)window.mtsBig.set(true);localStorage.removeItem('mts-annonce-big')}catch(e){}});
@@ -332,26 +332,26 @@ function stats(sh,l){var r={n:sh.length,ann:0,ok:0,dist:0,bx:0,by:0,va:0,vi:0,ve
 function render(){
   $('anT').value=cur.t;$('anL').value=cur.l;$('anN').value=cur.name||'';
   [['anPD',cur.pd,cur.l<4],['anPV',cur.pv,cur.l<5]].forEach(function(x){var e=$(x[0]);e.disabled=x[2];e.value=x[2]?'':x[1];e.parentNode.classList.toggle('off',x[2])});
-  $('anRule').textContent='Stage '+cur.l+': '+rule(cur.l,cur.pd,cur.pv);
+  $('anRule').textContent='Stufe '+cur.l+': '+rule(cur.l,cur.pd,cur.pv);
   draw();var c=C(),st=stats(cur.shots,cur.l),last=cur.shots[cur.shots.length-1];
   // dernier coup
   var L=$('anLast');
   if(last){var v=last.ok===null?'<span class="na">No call</span>':(last.ok?'<span class="ok">Correct call ✓</span>':'<span class="ko">Wrong call ✗</span>');
-    L.innerHTML='<div class="verdict">'+v+' — called: '+desc(last.a,cur.l)+' · actual: '+desc(last.i,cur.l)+(last.a?' · gap '+fr(Math.hypot(last.i.x-last.a.x,last.i.y-last.a.y))+' mm':'')+'</div>';
+    L.innerHTML='<div class="verdict">'+v+' — angesagt: '+desc(last.a,cur.l)+' · tatsächlich: '+desc(last.i,cur.l)+(last.a?' · Abstand '+fr(Math.hypot(last.i.x-last.a.x,last.i.y-last.a.y))+' mm':'')+'</div>';
     $('anTags').hidden=false;document.querySelectorAll('#anTags button').forEach(function(b){b.classList.toggle('on',last.tags.indexOf(b.dataset.tag)>=0)});}
   else{L.innerHTML='';$('anTags').hidden=true}
   // indicateurs
   var k='';function kp(v,t){k+='<div class="kpi"><b>'+v+'</b><span>'+t+'</span></div>'}
-  kp(st.n,'shots');kp(st.ann?st.pct+' %':'—','correct calls');kp(st.ann?fr(st.dist)+' mm':'—','average gap');
-  kp(st.ann?Math.round(100*st.veq/st.ann)+' %':'—','exact value');kp(st.ann?fr(st.va/st.ann,2):'—','called value (avg.)');kp(st.n?fr(st.vi/st.n,2):'—','actual value (avg.)');
+  kp(st.n,'shots');kp(st.ann?st.pct+' %':'—','richtige Ansagen');kp(st.ann?fr(st.dist)+' mm':'—','mittlere Abweichung');
+  kp(st.ann?Math.round(100*st.veq/st.ann)+' %':'—','genauer Wert');kp(st.ann?fr(st.va/st.ann,2):'—','angesagter Wert (Mittel)');kp(st.n?fr(st.vi/st.n,2):'—','tatsächlicher Wert (Mittel)');
   $('anKpi').innerHTML=k;
   // tendance
   var b='';
   if(st.ann>=3){var bl=Math.hypot(st.bx,st.by);
-    b='<p><b>Trend:</b> on average your impacts land <b>'+fr(Math.abs(st.by))+' mm '+(st.by>=0?'higher':'lower')+'</b> et <b>'+fr(Math.abs(st.bx))+' mm '+(st.bx>=0?'further right':'further left')+'</b> than your calls.</p>';
-    if(st.ann>=5&&bl>=c.step/2&&bl>=0.6*st.dist) b+='<div class="tip"><b>A gap always in the same direction</b> (more than half a ring): your call is probably right, it is the sight adjustment that needs checking. <a href="https://pistol.montirsportif.com/en/reglage-clics.html">Sight adjustment clicks →</a></div>';}
+    b='<p><b>Trend:</b> on average your impacts land <b>'+fr(Math.abs(st.by))+' mm '+(st.by>=0?'höher':'tiefer')+'</b> et <b>'+fr(Math.abs(st.bx))+' mm '+(st.bx>=0?'weiter rechts':'weiter links')+'</b> than your calls.</p>';
+    if(st.ann>=5&&bl>=c.step/2&&bl>=0.6*st.dist) b+='<div class="tip"><b>A gap always in the same direction</b> (more than half a ring): your call is probably right, it is the sight adjustment that needs checking. <a href="https://pistol.montirsportif.com/de/reglage-clics.html">Sight adjustment clicks →</a></div>';}
   if(st.none) b+='<p class="muted">'+st.none+' shot'+(st.none>1?'s':'')+' without a call (“I don’t know”).</p>';
-  var tg='';Object.keys(TAGS).forEach(function(t){var s=cur.shots.filter(function(x){return x.a&&x.tags.indexOf(t)>=0});if(s.length)tg+='<li>'+TAGS[t]+': '+Math.round(100*s.filter(function(x){return x.ok}).length/s.length)+' % correct ('+s.length+' shot'+(s.length>1?'s':'')+')</li>'});
+  var tg='';Object.keys(TAGS).forEach(function(t){var s=cur.shots.filter(function(x){return x.a&&x.tags.indexOf(t)>=0});if(s.length)tg+='<li>'+TAGS[t]+': '+Math.round(100*s.filter(function(x){return x.ok}).length/s.length)+' % richtig ('+s.length+' shot'+(s.length>1?'s':'')+')</li>'});
   if(tg) b+='<p><b>According to your notes:</b></p><ul style="margin:0;padding-left:1.2rem">'+tg+'</ul>';
   $('anBias').innerHTML=b;
   // barres par tranche de 10
@@ -363,8 +363,8 @@ function render(){
   // conseil d'étape
   var ad='';
   var finer=cur.l===5&&(cur.pd>0||cur.pv>0);
-  if(st.ann>=20&&st.pct>=80&&finer) ad='<div class="tip"><b>Well done: '+st.pct+' % correct calls over '+st.ann+' shots.</b> Tighten the precision: '+(cur.pd>0?'direction “'+PD[cur.pd-1]+'”':'value “'+PV[cur.pv-1]+'”')+'.</div>';
-  else if(st.ann>=20&&st.pct>=80) ad=cur.l<5?'<div class="tip"><b>Well done: '+st.pct+' % correct calls over '+st.ann+' shots.</b> You can move on to stage '+(cur.l+1)+': “'+LV[cur.l+1]+'”.</div>':'<div class="tip"><b>'+st.pct+' % at the finest stage:</b> your call is a real analysis tool. Keep calling every shot, in matches too.</div>';
+  if(st.ann>=20&&st.pct>=80&&finer) ad='<div class="tip"><b>Well done: '+st.pct+' % richtige Ansagen bei '+st.ann+' shots.</b> Tighten the precision: '+(cur.pd>0?'Richtung „'+PD[cur.pd-1]+'”':'Wert „'+PV[cur.pv-1]+'”')+'.</div>';
+  else if(st.ann>=20&&st.pct>=80) ad=cur.l<5?'<div class="tip"><b>Well done: '+st.pct+' % richtige Ansagen bei '+st.ann+' shots.</b> You can move on to stage '+(cur.l+1)+': “'+LV[cur.l+1]+'”.</div>':'<div class="tip"><b>'+st.pct+' % at the finest stage:</b> your call is a real analysis tool. Keep calling every shot, in matches too.</div>';
   else if(st.ann>=10&&st.pct<50) ad='<div class="tip"><b>Fewer than half your calls are correct.</b> Go back to a simpler stage, and focus on the front sight picture when the shot breaks rather than on the score.</div>';
   $('anAdvice').innerHTML=ad;
   // tableau
@@ -374,36 +374,36 @@ function render(){
 }
 function renderHist(){
   var H=$('anHist'),h='';hist.slice().reverse().forEach(function(s,n){var idx=hist.length-1-n;
-    h+='<div><span><b>'+new Date(s.date).toLocaleDateString('en-GB')+'</b> · '+esc(s.name||T[s.t].n)+' · stage '+s.l+precTxt(s)+'</span><span>'+s.n+' shots · <b>'+(s.pct==null?'—':s.pct+' %')+'</b> correct · gap '+(s.dist==null?'—':fr(s.dist)+' mm')+' <button type="button" data-del="'+idx+'" title="Delete this session" style="min-height:28px;padding:2px 8px">✕</button></span></div>'});
+    h+='<div><span><b>'+new Date(s.date).toLocaleDateString('en-GB')+'</b> · '+esc(s.name||T[s.t].n)+' · Stufe '+s.l+precTxt(s)+'</span><span>'+s.n+' shots · <b>'+(s.pct==null?'—':s.pct+' %')+'</b> correct · gap '+(s.dist==null?'—':fr(s.dist)+' mm')+' <button type="button" data-del="'+idx+'" title="Delete this session" style="min-height:28px;padding:2px 8px">✕</button></span></div>'});
   H.innerHTML=h||'<p class="muted">No saved sessions yet.</p>';
-  H.querySelectorAll('[data-del]').forEach(function(b){b.addEventListener('click',function(){if(confirm('Delete this session?')){hist.splice(+b.dataset.del,1);set('mts-annonce-hist',hist);renderHist()}})});
+  H.querySelectorAll('[data-del]').forEach(function(b){b.addEventListener('click',function(){if(confirm('Dieses Training löschen?')){hist.splice(+b.dataset.del,1);set('mts-annonce-hist',hist);renderHist()}})});
   var P=$('anProg'),pts=hist.filter(function(s){return s.pct!=null}),g='<line x1="34" y1="12" x2="410" y2="12" stroke="var(--line)" stroke-dasharray="3 3"/><text x="2" y="16" font-size="9" fill="var(--mut)">100 %</text><line x1="34" y1="31.6" x2="410" y2="31.6" stroke="#2e7d32" stroke-dasharray="2 3"/><text x="2" y="35" font-size="9" fill="#2e7d32">80 %</text><line x1="34" y1="110" x2="410" y2="110" stroke="var(--line)"/><text x="2" y="113" font-size="9" fill="var(--mut)">0 %</text>';
-  if(pts.length){var step=pts.length>1?370/(pts.length-1):0,d='';pts.forEach(function(s,n){var x=pts.length>1?36+n*step:220,y=110-s.pct*0.98;d+=(n?'L':'M')+x+' '+y;g+='<circle cx="'+x+'" cy="'+y+'" r="3.5" fill="#e0601f"><title>'+new Date(s.date).toLocaleDateString('en-GB')+' · stage '+s.l+' · '+s.pct+' %</title></circle><text x="'+x+'" y="'+(y-7)+'" font-size="8" text-anchor="middle" fill="var(--mut)">S'+s.l+'</text>'});g='<path d="'+d+'" fill="none" stroke="#e0601f" stroke-width="1.6"/>'+g;}
+  if(pts.length){var step=pts.length>1?370/(pts.length-1):0,d='';pts.forEach(function(s,n){var x=pts.length>1?36+n*step:220,y=110-s.pct*0.98;d+=(n?'L':'M')+x+' '+y;g+='<circle cx="'+x+'" cy="'+y+'" r="3.5" fill="#e0601f"><title>'+new Date(s.date).toLocaleDateString('en-GB')+' · Stufe '+s.l+' · '+s.pct+' %</title></circle><text x="'+x+'" y="'+(y-7)+'" font-size="8" text-anchor="middle" fill="var(--mut)">S'+s.l+'</text>'});g='<path d="'+d+'" fill="none" stroke="#e0601f" stroke-width="1.6"/>'+g;}
   else g+='<text x="210" y="65" font-size="10" text-anchor="middle" fill="var(--mut)">Your progress will appear here after your first saved session.</text>';
   P.innerHTML=g;
 }
 function summary(){var st=stats(cur.shots,cur.l),c=C();
-  var t='Shot calling – '+(cur.name||c.n)+' – '+new Date(cur.start).toLocaleDateString('en-GB')+'\nTarget: '+c.n+' · stage '+cur.l+' (“'+LV[cur.l]+'”)'+precTxt(cur)+'\n'+st.n+' shots, '+st.ann+' called';
-  if(st.ann)t+='\nCorrect calls: '+st.pct+' %\nAverage gap call / impact: '+fr(st.dist)+' mm\nExact value: '+Math.round(100*st.veq/st.ann)+' %\nTrend: impacts '+fr(Math.abs(st.by))+' mm '+(st.by>=0?'higher':'lower')+', '+fr(Math.abs(st.bx))+' mm '+(st.bx>=0?'to the right':'to the left')+' of the calls';
+  var t='Schussansage – '+(cur.name||c.n)+' – '+new Date(cur.start).toLocaleDateString('en-GB')+'\nTarget: '+c.n+' · Stufe '+cur.l+' (“'+LV[cur.l]+'”)'+precTxt(cur)+'\n'+st.n+' shots, '+st.ann+' called';
+  if(st.ann)t+='\\nRichtige Ansagen: '+st.pct+' %\\nMittlerer Abstand Ansage / Treffer: '+fr(st.dist)+' mm\\nGenauer Wert: '+Math.round(100*st.veq/st.ann)+' %\\nTendenz: Treffer '+fr(Math.abs(st.by))+' mm '+(st.by>=0?'höher':'tiefer')+', '+fr(Math.abs(st.bx))+' mm '+(st.bx>=0?'nach rechts':'nach links')+' gegenüber den Ansagen';
   return t+'\nhttps://rifle.montirsportif.com/annonce.html';}
 
 /* ---------- réglages et actions ---------- */
-$('anT').addEventListener('change',function(){if(cur.shots.length&&!confirm('Changing the target clears the shots of the current session. Continue?')){this.value=cur.t;return}cur.t=this.value;cur.shots=[];pend=null;save();render()});
+$('anT').addEventListener('change',function(){if(cur.shots.length&&!confirm('Ein Scheibenwechsel löscht die Schüsse des laufenden Trainings. Fortfahren?')){this.value=cur.t;return}cur.t=this.value;cur.shots=[];pend=null;save();render()});
 $('anL').addEventListener('change',function(){cur.l=+this.value;cur.shots.forEach(function(s){s.ok=judge(s.a,s.i,cur.l)});save();render()});
 function rejudge(){cur.shots.forEach(function(s){s.ok=judge(s.a,s.i,cur.l)});save();render()}
 $('anPD').addEventListener('change',function(){cur.pd=+this.value;rejudge()});
 $('anPV').addEventListener('change',function(){cur.pv=+this.value;rejudge()});
 $('anN').addEventListener('input',function(){cur.name=this.value;save()});
-$('anEnd').addEventListener('click',function(){if(!cur.shots.length){alert('No shots in the session.');return}
+$('anEnd').addEventListener('click',function(){if(!cur.shots.length){alert('Keine Schüsse im Training.');return}
   var st=stats(cur.shots,cur.l);hist.push({date:cur.start,name:cur.name,t:cur.t,l:cur.l,pd:cur.pd,pv:cur.pv,n:st.n,pct:st.ann?st.pct:null,dist:st.ann?+st.dist.toFixed(1):null,shots:cur.shots});
   set('mts-annonce-hist',hist);cur={t:cur.t,l:cur.l,pd:cur.pd,pv:cur.pv,name:'',start:Date.now(),shots:[]};pend=null;save();render();
   $('an-hist').scrollIntoView({behavior:'smooth',block:'start'});});
-$('anClear').addEventListener('click',function(){if(cur.shots.length&&!confirm('Clear all the shots of the current session?'))return;cur.shots=[];cur.start=Date.now();pend=null;save();render()});
-$('anCopy').addEventListener('click',function(){var t=summary(),b=this;function ok(){b.textContent='Copied ✓';setTimeout(function(){b.textContent='Copy the summary'},1500)}
-  if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,function(){prompt('Copy the summary:',t)});else prompt('Copy the summary:',t)});
+$('anClear').addEventListener('click',function(){if(cur.shots.length&&!confirm('Alle Schüsse des laufenden Trainings löschen?'))return;cur.shots=[];cur.start=Date.now();pend=null;save();render()});
+$('anCopy').addEventListener('click',function(){var t=summary(),b=this;function ok(){b.textContent='Kopiert ✓';setTimeout(function(){b.textContent='Zusammenfassung kopieren'},1500)}
+  if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,function(){prompt('Zusammenfassung kopieren:',t)});else prompt('Zusammenfassung kopieren:',t)});
 $('anCsv').addEventListener('click',function(){var rows=[['session','date','target','stage','direction_precision','value_precision','shot','call_x_mm','call_y_mm','call_value','call_hour','impact_x_mm','impact_y_mm','impact_value','impact_hour','gap_mm','verdict','notes']];
-  function add(s,name,date,t,l){var pd=s.l>=4?PD[pdv(s.pd,1)]:'',pv=s.l===5?PV[pdv(s.pv,1)]:'';var keep=cur.t;cur.t=t;s.shots.forEach(function(x,n){rows.push([name,new Date(date).toISOString().slice(0,10),T[t].n,l,pd,pv,n+1,x.a?x.a.x:'',x.a?x.a.y:'',x.a?val(x.a):'',x.a?hour(x.a):'',x.i.x,x.i.y,val(x.i),hour(x.i),x.a?Math.hypot(x.i.x-x.a.x,x.i.y-x.a.y).toFixed(1):'',x.ok===null?'no call':(x.ok?'correct':'wrong'),x.tags.map(function(k){return TAGS[k]}).join(' / ')])});cur.t=keep}
-  hist.forEach(function(h){add(h,h.name||'',h.date,h.t,h.l)});if(cur.shots.length)add(cur,(cur.name||'')+' (in progress)',cur.start,cur.t,cur.l);
+  function add(s,name,date,t,l){var pd=s.l>=4?PD[pdv(s.pd,1)]:'',pv=s.l===5?PV[pdv(s.pv,1)]:'';var keep=cur.t;cur.t=t;s.shots.forEach(function(x,n){rows.push([name,new Date(date).toISOString().slice(0,10),T[t].n,l,pd,pv,n+1,x.a?x.a.x:'',x.a?x.a.y:'',x.a?val(x.a):'',x.a?hour(x.a):'',x.i.x,x.i.y,val(x.i),hour(x.i),x.a?Math.hypot(x.i.x-x.a.x,x.i.y-x.a.y).toFixed(1):'',x.ok===null?'keine Ansage':(x.ok?'correct':'wrong'),x.tags.map(function(k){return TAGS[k]}).join(' / ')])});cur.t=keep}
+  hist.forEach(function(h){add(h,h.name||'',h.date,h.t,h.l)});if(cur.shots.length)add(cur,(cur.name||'')+' (läuft)',cur.start,cur.t,cur.l);
   var csv='﻿'+rows.map(function(r){return r.map(function(v){v=String(v);return /[,"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(',')}).join('\n');
   var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='shot-calling.csv';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);});
 render();applyBig();
