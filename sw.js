@@ -1,6 +1,6 @@
 /* MonTirSportif – site Carabine : fonctionnement hors connexion (application installable).
    À chaque modification importante du site, augmenter VERSION pour que les téléphones récupèrent la nouvelle version. */
-var VERSION = 'mts-rifle-2026-12-04en-fl-es-de';
+var VERSION = 'mts-rifle-2026-12-04en-fl-es-de-trad';
 var PRECACHE = [
   "./",
   "a-propos.html",
