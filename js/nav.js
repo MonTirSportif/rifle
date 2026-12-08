@@ -5,7 +5,7 @@ window.MTS_IT = window.MTS_LANG === 'it';
 window.MTS_IT_SITES = /^(sq|rifle|pistol|prep)$/;
 window.MTS_PT = window.MTS_LANG === 'pt';
 /* Sites qui ont déjà leur version portugaise (pt/) : les autres gardent l’anglais. */
-window.MTS_PT_SITES = /^(rifle|pistol|prep)$/;
+window.MTS_PT_SITES = /^(sq|rifle|pistol|prep)$/;
 function MTS_SD(s) { return !window.MTS_EN ? '' : (window.MTS_IT && !window.MTS_IT_SITES.test(s)) || (window.MTS_PT && !window.MTS_PT_SITES.test(s)) ? 'en/' : window.MTS_DIR; }
 window.MTS_DE = window.MTS_LANG === 'de';
 /* Les pages espagnoles (es/) et allemandes (de/) suivent le chemin des pages anglaises ; js/i18n-es.js et js/i18n-de.js traduisent leurs textes. */
