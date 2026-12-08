@@ -1,14 +1,17 @@
 /* Langue de la page : les pages anglaises (dossier en/, <html lang="en">) affichent l'interface en anglais. */
-window.MTS_LANG = ((/^(en|es|de|it)\b/i.exec(document.documentElement.getAttribute('lang') || '') || [''])[0] || 'fr').toLowerCase();
+window.MTS_LANG = ((/^(en|es|de|it|pt)\b/i.exec(document.documentElement.getAttribute('lang') || '') || [''])[0] || 'fr').toLowerCase();
 window.MTS_ES = window.MTS_LANG === 'es';
 window.MTS_IT = window.MTS_LANG === 'it';
 window.MTS_IT_SITES = /^(sq|rifle|pistol|prep)$/;
-function MTS_SD(s) { return !window.MTS_EN ? '' : (window.MTS_IT && !window.MTS_IT_SITES.test(s)) ? 'en/' : window.MTS_DIR; }
+window.MTS_PT = window.MTS_LANG === 'pt';
+/* Sites qui ont déjà leur version portugaise (pt/) : les autres gardent l’anglais. */
+window.MTS_PT_SITES = /^(rifle|pistol|prep)$/;
+function MTS_SD(s) { return !window.MTS_EN ? '' : (window.MTS_IT && !window.MTS_IT_SITES.test(s)) || (window.MTS_PT && !window.MTS_PT_SITES.test(s)) ? 'en/' : window.MTS_DIR; }
 window.MTS_DE = window.MTS_LANG === 'de';
 /* Les pages espagnoles (es/) et allemandes (de/) suivent le chemin des pages anglaises ; js/i18n-es.js et js/i18n-de.js traduisent leurs textes. */
 window.MTS_EN = window.MTS_LANG !== 'fr';
-window.MTS_DIR = window.MTS_IT ? 'it/' : window.MTS_ES ? 'es/' : window.MTS_DE ? 'de/' : 'en/';
-function MTS_L(fr, en) { return window.MTS_IT ? (window.MTS_ITD ? window.MTS_ITD(en) : en) : window.MTS_ES ? (window.MTS_ESD ? window.MTS_ESD(en) : en) : window.MTS_DE ? (window.MTS_DED ? window.MTS_DED(en) : en) : window.MTS_EN ? en : fr; }
+window.MTS_DIR = window.MTS_PT ? 'pt/' : window.MTS_IT ? 'it/' : window.MTS_ES ? 'es/' : window.MTS_DE ? 'de/' : 'en/';
+function MTS_L(fr, en) { return window.MTS_PT ? (window.MTS_PTD ? window.MTS_PTD(en) : en) : window.MTS_IT ? (window.MTS_ITD ? window.MTS_ITD(en) : en) : window.MTS_ES ? (window.MTS_ESD ? window.MTS_ESD(en) : en) : window.MTS_DE ? (window.MTS_DED ? window.MTS_DED(en) : en) : window.MTS_EN ? en : fr; }
 
 /* MonTirSportif – navigation : menu ☰ sur mobile, fil d'Ariane, bouton « haut de page » */
 (function () {
@@ -100,6 +103,7 @@ function MTS_L(fr, en) { return window.MTS_IT ? (window.MTS_ITD ? window.MTS_ITD
   };
   if (window.MTS_ES && window.MTS_ESD) for (var _k in T) if (T[_k] && T[_k][0]) T[_k][0] = window.MTS_ESD(T[_k][0]);
   if (window.MTS_IT && window.MTS_ITD) for (var _k3 in T) if (T[_k3] && T[_k3][0]) T[_k3][0] = window.MTS_ITD(T[_k3][0]);
+  if (window.MTS_PT && window.MTS_PTD) for (var _k4 in T) if (T[_k4] && T[_k4][0]) T[_k4][0] = window.MTS_PTD(T[_k4][0]);
   if (window.MTS_DE && window.MTS_DED) for (var _k2 in T) if (T[_k2] && T[_k2][0]) T[_k2][0] = window.MTS_DED(T[_k2][0]);
   window.MTS_T = T; window.MTS_KEY = key; window.MTS_BASE = base;
 
@@ -271,7 +275,8 @@ function MTS_L(fr, en) { return window.MTS_IT ? (window.MTS_ITD ? window.MTS_ITD
     var FES = '<svg viewBox="0 0 3 2" aria-hidden="true"><rect width="3" height="2" fill="#AA151B"/><rect y=".5" width="3" height="1" fill="#F1BF00"/></svg>';
     var FIT = '<svg viewBox="0 0 3 2" aria-hidden="true"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#CE2B37"/></svg>';
     var FDE = '<svg viewBox="0 0 5 3" aria-hidden="true"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#DD0000"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg>';
-    var L = [['fr', 'Français', 'Version française', FFR], ['en', 'English', 'English version', FGB], ['es', 'Español', 'Versión en español', FES], ['it', 'Italiano', 'Versione italiana', FIT], ['de', 'Deutsch', 'Deutsche Version', FDE]].filter(function (x) { return has(x[0]); });
+    var FPT = '<svg viewBox="0 0 3 2" aria-hidden="true"><rect width="3" height="2" fill="#DA291C"/><rect width="1.2" height="2" fill="#046A38"/><circle cx="1.2" cy="1" r=".38" fill="#FFE900"/><circle cx="1.2" cy="1" r=".24" fill="#DA291C"/><circle cx="1.2" cy="1" r=".15" fill="#fff"/></svg>';
+    var L = [['fr', 'Français', 'Version française', FFR], ['en', 'English', 'English version', FGB], ['es', 'Español', 'Versión en español', FES], ['it', 'Italiano', 'Versione italiana', FIT], ['de', 'Deutsch', 'Deutsche Version', FDE], ['pt', 'Português', 'Versão em português', FPT]].filter(function (x) { return has(x[0]); });
     if (L.length < 2) return;
     var d = document.createElement('span'); d.className = 'lang-sw';
     var c = L.filter(function (x) { return x[0] === cur; })[0] || L[0];
@@ -392,11 +397,11 @@ function MTS_L(fr, en) { return window.MTS_IT ? (window.MTS_ITD ? window.MTS_ITD
     var dd = document.createElement('span'); dd.className = 'site-dd';
     var id = 'site-dd-list';
     var h = '<button type="button" aria-haspopup="true" aria-expanded="false" aria-controls="' + id + '" title="' + MTS_L('Changer de site MonTirSportif', 'Change MonTirSportif site') + '">' +
-      '<img class="sw-ico" src="' + base + 'img/' + c[3] + '" alt="">' + (window.MTS_IT ? 'Sito ' : window.MTS_ES ? 'Sitio ' : window.MTS_DE ? 'Website ' : MTS_L('Site ', '')) + c[1] + ((window.MTS_IT || window.MTS_ES || window.MTS_DE) ? '' : MTS_L('', ' site')) + '<span class="caret" aria-hidden="true">▾</span></button><ul id="' + id + '" hidden aria-label="' + MTS_L('Les sites MonTirSportif', 'MonTirSportif sites') + '">';
+      '<img class="sw-ico" src="' + base + 'img/' + c[3] + '" alt="">' + (window.MTS_PT ? 'Site ' : window.MTS_IT ? 'Sito ' : window.MTS_ES ? 'Sitio ' : window.MTS_DE ? 'Website ' : MTS_L('Site ', '')) + c[1] + ((window.MTS_PT || window.MTS_IT || window.MTS_ES || window.MTS_DE) ? '' : MTS_L('', ' site')) + '<span class="caret" aria-hidden="true">▾</span></button><ul id="' + id + '" hidden aria-label="' + MTS_L('Les sites MonTirSportif', 'MonTirSportif sites') + '">';
     S.forEach(function (s) {
       var inner = '<img class="sw-ico" src="' + base + 'img/' + s[3] + '" alt=""><span>' + s[1] + '<small>' + s[2] + '</small></span>';
       h += s[0] === cur ? '<li><span class="cur" aria-current="true">' + inner + '<span class="ok" aria-hidden="true">✓</span></span></li>'
-                        : '<li><a href="https://' + s[0] + '.montirsportif.com/' + (window.MTS_IT ? (window.MTS_IT_SITES.test(s[0]) ? 'it/' : /^(sq|rifle|pistol|prep)$/.test(s[0]) ? 'en/' : '') : window.MTS_DE && /^(sq|rifle|pistol|prep)$/.test(s[0]) ? 'de/' : window.MTS_EN && /^(sq|rifle)$/.test(s[0]) ? window.MTS_DIR : '') + '">' + inner + '</a></li>';
+                        : '<li><a href="https://' + s[0] + '.montirsportif.com/' + (window.MTS_PT ? (window.MTS_PT_SITES.test(s[0]) ? 'pt/' : /^(sq|rifle|pistol|prep)$/.test(s[0]) ? 'en/' : '') : window.MTS_IT ? (window.MTS_IT_SITES.test(s[0]) ? 'it/' : /^(sq|rifle|pistol|prep)$/.test(s[0]) ? 'en/' : '') : window.MTS_DE && /^(sq|rifle|pistol|prep)$/.test(s[0]) ? 'de/' : window.MTS_EN && /^(sq|rifle)$/.test(s[0]) ? window.MTS_DIR : '') + '">' + inner + '</a></li>';
     });
     dd.innerHTML = h + '</ul>';
     sw.dataset.dd = '1'; sw.parentNode.replaceChild(dd, sw);
@@ -420,7 +425,7 @@ function MTS_L(fr, en) { return window.MTS_IT ? (window.MTS_ITD ? window.MTS_ITD
 (function () {
   var T = window.MTS_T || {}, key = window.MTS_KEY || '', base = window.MTS_BASE || '';
   var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
-  var FK = window.MTS_IT ? 'mts-fav-it' : window.MTS_DE ? 'mts-fav-de' : window.MTS_EN ? 'mts-fav-en' : 'mts-fav';
+  var FK = window.MTS_PT ? 'mts-fav-pt' : window.MTS_IT ? 'mts-fav-it' : window.MTS_DE ? 'mts-fav-de' : window.MTS_EN ? 'mts-fav-en' : 'mts-fav';
   var SKIP = /^(plan-du-site|c-est-nouveau|navigation|mentions-legales|confidentialite|installer-appli|offline|404)\.html$/;
 
   var st = document.createElement('style'); st.id = 'mts-navplus-css';
