@@ -264,15 +264,15 @@ function precSteps(M,d){var L=[],m=M*60;install(L,10);
   return L;}
 function prep(L,ph){L.push({ph:ph,c:'LA PREPARACIÓN COMIENZA AHORA',v:'La preparación comienza ahora.',d:180,s:'3 minutos'});
   L.push({ph:ph,c:'FIN DE LA PREPARACIÓN… ALTO',v:'Fin de la preparación. Alto.',d:15});}
-function pause(L,ph,br){L.push({ph:ph,c:'DÉCHARGEZ',v:'Déchargez.',d:br||null,s:br?'Pausa antes de la serie siguiente':'Anota tus puntos y luego «Paso siguiente»',pause:1});}
+function pause(L,ph,br){L.push({ph:ph,c:'DESCARGUEN',v:'Descarguen.',d:br||null,s:br?'Pausa antes de la serie siguiente':'Anota tus puntos y luego «Paso siguiente»',pause:1});}
 /* une série 25 m : chargez (1 min), attention (7 s rouge), tir */
 function serie(L,ph,load,vload,fire,br,last){
   L.push({ph:ph,c:load,v:vload,d:60,s:'1 minuto de preparación'});
-  L.push({ph:ph,c:'ATTENTION',v:'Atención.',d:7,lamp:'red',s:'Luz roja · blancos borrados'});
+  L.push({ph:ph,c:'ATENCIÓN',v:'Atención.',d:7,lamp:'red',s:'Luz roja · blancos borrados'});
   fire.forEach(function(f){L.push(f)});
-  if(last){L.push({ph:ph,c:'DÉCHARGEZ',v:'Déchargez.',d:20});}
+  if(last){L.push({ph:ph,c:'DESCARGUEN',v:'Descarguen.',d:20});}
   else pause(L,ph,br);}
-function tir(sec,lab){return {ph:'',c:'TIR',v:'',d:sec,lamp:'green',beep:1,s:lab}}
+function tir(sec,lab){return {ph:'',c:'FUEGO',v:'',d:sec,lamp:'green',beep:1,s:lab}}
 function rap37(){var a=[];for(var i=1;i<=5;i++){a.push({ph:'',c:'TIRO · DISPARO '+i,v:'',d:3,lamp:'green',beep:1,s:'3 segundos'});if(i<5)a.push({ph:'',c:'BLANCO BORRADO',v:'',d:7,lamp:'red',s:'7 segundos'});}return a}
 function p25Pass(L,kind,br,lastOfMatch){
   var prec=kind==='prec',ph=prec?'Serie de precisión':'Serie de velocidad';
@@ -286,7 +286,7 @@ function p25Pass(L,kind,br,lastOfMatch){
 function voPass(L,n,br,lastOfMatch){var ph='Serie '+n;
   prep(L,ph);
   serie(L,ph+' · ensayo','SERIE DE ENSAYO EN 8 SEGUNDOS… CARGUEN','Serie de ensayo en 8 segundos. Carguen.',[tir(8,'5 disparos en 8 segundos')],br);
-  [8,8,6,6,4,4].forEach(function(s,i){serie(L,ph+' · serie '+(i+1)+'/6','SERIE EN '+s+' SEGUNDOS… CARGUEN','Serie en '+s+' segundos. Carguen.',[tir(s,'5 disparos en '+s+' secondes')],br,i===5&&lastOfMatch);
+  [8,8,6,6,4,4].forEach(function(s,i){serie(L,ph+' · serie '+(i+1)+'/6','SERIE EN '+s+' SEGUNDOS… CARGUEN','Serie en '+s+' segundos. Carguen.',[tir(s,'5 disparos en '+s+' segundos')],br,i===5&&lastOfMatch);
     if(i===5&&!lastOfMatch)L.push({ph:ph,c:'FIN DE LA PRIMERA SERIE',v:'Fin de la primera serie.',d:null,s:'«Paso siguiente» para empezar la segunda serie',pause:1});});
 }
 /* Pistolet 10 m « 5 coups » (standard et vitesse) : mémento 10 m FFTir et règlement ISSF 5 coups */
@@ -294,9 +294,9 @@ function p5Steps(br,n,vit){var L=[];install(L,6);
   L.push({ph:'Préparation',c:'INICIO DE LA PREPARACIÓN',v:'Inicio de la preparación.',d:180,s:vit?'3 minutos · disparos de reglaje permitidos':'3 minutos · disparos de reglaje prohibidos'});
   L.push({ph:'Préparation',c:'ALTO',v:'Alto.',d:60,s:'Fin de la preparación'});
   for(var i=0;i<=n;i++){var ph=i?'Série '+i+'/'+n:'Serie de ensayo',last=i===n;
-    L.push({ph:ph,c:i?'CHARGEZ':'SERIE DE ENSAYO… CARGUEN',v:i?'Carguen.':'Serie de ensayo. Carguen.',d:60,s:'1 minuto de preparación'});
-    L.push({ph:ph,c:'ATTENTION',v:'Atención.',d:7,lamp:'red',s:vit?'Luz roja · blancos bloqueados':'Luz roja · blanco borrado'});
-    L.push({ph:ph,c:'TIR',v:'',d:10,lamp:'green',beep:1,s:'5 disparos en 10 segundos'});
+    L.push({ph:ph,c:i?'CARGUEN':'SERIE DE ENSAYO… CARGUEN',v:i?'Carguen.':'Serie de ensayo. Carguen.',d:60,s:'1 minuto de preparación'});
+    L.push({ph:ph,c:'ATENCIÓN',v:'Atención.',d:7,lamp:'red',s:vit?'Luz roja · blancos bloqueados':'Luz roja · blanco borrado'});
+    L.push({ph:ph,c:'FUEGO',v:'',d:10,lamp:'green',beep:1,s:'5 disparos en 10 segundos'});
     if(last)L.push({ph:'Fin del match',c:'ALTO… DESCARGUEN',v:'Alto. Descarguen.',d:20});
     else L.push({ph:ph,c:'ALTO',v:'Alto.',d:br||null,s:br?(vit?'Recuento de blancos abatidos':'Recuento de la serie'):'Anota tus puntos y luego «Paso siguiente»',pause:1});}
   return L;}
@@ -304,7 +304,7 @@ function stdSteps(br){var L=[],ph='Estándar';install(L,4);
   prep(L,ph);
   serie(L,ph+' · ensayo','SERIE DE ENSAYO EN 150 SEGUNDOS… CARGUEN','Serie de ensayo en 150 segundos. Carguen.',[tir(150,'5 disparos en 150 segundos')],br);
   var k=0;[150,20,10].forEach(function(s){for(var i=0;i<4;i++){k++;
-    serie(L,ph+' · '+s+' s · serie '+(i+1)+'/4','SERIE EN '+s+' SEGUNDOS… CARGUEN','Serie en '+s+' segundos. Carguen.',[tir(s,'5 disparos en '+s+' secondes')],br,k===12);}});
+    serie(L,ph+' · '+s+' s · serie '+(i+1)+'/4','SERIE EN '+s+' SEGUNDOS… CARGUEN','Serie en '+s+' segundos. Carguen.',[tir(s,'5 disparos en '+s+' segundos')],br,k===12);}});
   return L;}
 function build(){var d=D[cfg.d],br=+cfg.b||0,L=[];
   if(d.kind==='prec'){L=precSteps(cfg.c==='p'?d.p:d.e,d);}
@@ -330,13 +330,13 @@ function syncForm(){$('tmD').value=cfg.d;fillParts();$('tmC').value=cfg.c;$('tmB
 var voice=null;
 /* Les voix disponibles dépendent du téléphone ou de l'ordenador: las voces españolas d'abord, puis les autres */
 function pickVoice(){if(!('speechSynthesis' in window))return;var all=speechSynthesis.getVoices(),v=all.filter(function(x){return /^es/i.test(x.lang)});
-  voice=(cfg.vx&&all.filter(function(x){return x.voiceURI===cfg.vx})[0])||v.filter(function(x){return /en[-_]GB/i.test(x.lang)})[0]||v[0]||null;fillVoices(all);}
+  voice=(cfg.vx&&all.filter(function(x){return x.voiceURI===cfg.vx})[0])||v.filter(function(x){return /es[-_]ES/i.test(x.lang)})[0]||v[0]||null;fillVoices(all);}
 function fillVoices(all){var sel=$('tmVx');if(!sel)return;var fr=all.filter(function(x){return /^es/i.test(x.lang)}),ot=all.filter(function(x){return !/^es/i.test(x.lang)});
-  var reg={'es-ES':'UK','es-ES':'US','en-AU':'Australia','en-IE':'Irlanda','en-IN':'India','en-ZA':'Sudáfrica','en-CA':'Canadá'};
+  var reg={'es-ES':'España','es-MX':'México','es-US':'Estados Unidos','es-AR':'Argentina'};
   function opt(x){return '<option value="'+x.voiceURI.replace(/"/g,'&quot;')+'">'+x.name.replace(/</g,'&lt;')+' · '+(reg[x.lang.replace('_','-')]||x.lang)+(x.localService===false?' (online)':'')+'</option>'}
   var h='<option value="">Voz española por defecto</option>';
-  if(fr.length)h+='<optgroup label="English voices ('+fr.length+')">'+fr.map(opt).join('')+'</optgroup>';
-  if(ot.length)h+='<optgroup label="Other languages (foreign accent)">'+ot.map(opt).join('')+'</optgroup>';
+  if(fr.length)h+='<optgroup label="Voces españolas ('+fr.length+')">'+fr.map(opt).join('')+'</optgroup>';
+  if(ot.length)h+='<optgroup label="Otros idiomas (acento extranjero)">'+ot.map(opt).join('')+'</optgroup>';
   if(!all.length)h='<option value="">No hay ninguna voz disponible en este dispositivo</option>';
   sel.innerHTML=h;sel.value=cfg.vx&&all.some(function(x){return x.voiceURI===cfg.vx})?cfg.vx:'';sel.disabled=!all.length;}
 if('speechSynthesis' in window){setTimeout(pickVoice,0);speechSynthesis.onvoiceschanged=pickVoice;}
@@ -381,7 +381,7 @@ function draw(full){var s=steps[cur];
   $('tmPhase').textContent=s.ph+(s.s?' · '+s.s:'');
   $('tmCmd').textContent=(flashTxt&&performance.now()-flashT<6000/Math.min(speed(),3))?flashTxt:s.c;
   $('tmClock').textContent=left==null?'—:—':fmt(left);
-  $('tmLamp').className='lamp'+(s.lamp?' '+s.lamp:'');$('tmLamp').textContent=s.lamp==='green'?'TIR':(s.lamp==='red'?'':'');
+  $('tmLamp').className='lamp'+(s.lamp?' '+s.lamp:'');$('tmLamp').textContent=s.lamp==='green'?'FUEGO':(s.lamp==='red'?'':'');
   $('tmBar').style.width=(s.d?Math.min(100,100*e/s.d):(s.d===0?100:0))+'%';
   var nx=steps[cur+1];$('tmNext').textContent=nx?'Siguiente: '+nx.c+(s.d==null?' (pulsa «Paso siguiente»)':''):'';
   var rest=total(cur+1)+(left==null?0:left);
