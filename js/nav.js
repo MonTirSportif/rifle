@@ -780,7 +780,7 @@ function MTS_L(fr, en) { return window.MTS_PT ? (window.MTS_PTD ? window.MTS_PTD
   }
   function init() {
     var somms = Array.prototype.filter.call(document.querySelectorAll('nav.somm'), function (s) {
-      return s.querySelectorAll('li a').length >= 2;
+      return s.querySelectorAll('li a').length >= 1;
     });
     if (!somms.length) return;
     css();
