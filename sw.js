@@ -1,8 +1,9 @@
 /* MonTirSportif – site Carabine : fonctionnement hors connexion (application installable).
    À chaque modification importante du site, augmenter VERSION pour que les téléphones récupèrent la nouvelle version. */
-var VERSION = 'mts-rifle-2026-12-07pt-sq-logoen-logodeit-logoes-logopt-somm';
+var VERSION = 'mts-rifle-2026-12-07pt-sq-logoen-logodeit-logoes-logopt-somm-visuels';
 var PRECACHE = [
   "./",
+  "img/icones.svg",
   "a-propos.html",
   "annonce.html",
   "bernard-dropsy.html",
