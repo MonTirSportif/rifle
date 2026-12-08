@@ -105,7 +105,7 @@ html.mts-big #annonce-app #an .arr{width:1.5em;height:1.5em;vertical-align:-.35e
 html.mts-big #annonce-app #an .hist div{font-size:0.92rem}
 html.mts-big #annonce-app #an .chart text{font-size:12px}
 @media print{#an button,#an .tags,#an select,#an input,#an .step{display:none!important}#an .card{break-inside:avoid;border:1px solid #999}#an .two{grid-template-columns:1fr 1fr}}
-</style><main class="view on" id="annonce-app" style="--acc:#e0601f"><div class="theme-head"><a class="back" href="index.html">← Zurück</a><div class="kicker">Werkzeuge › Schussansage</div><h1>Schussansage</h1><p class="lead">Bevor du auf die Scheibe schaust, tippe, wo du den Schuss vermutest, dann den tatsächlichen Treffer. Die App vergleicht beides Schuss für Schuss: richtige Ansagen, mittlere Abweichung, Tendenz, angesagter und tatsächlicher Wert, und verfolgt deinen Fortschritt von Training zu Training. Alles bleibt in deinem Browser.</p></div>
+</style><main class="view on" id="annonce-app" style="--acc:#e0601f"><div class="theme-head"><a class="back" href="index.html">← Zurück</a><div class="kicker">Werkzeuge › Schussansage</div><h1>Schussansage</h1><p class="lead">Bevor du auf die Scheibe schaust, tippe, wo du den Schuss vermutest, dann den tatsächlichen Treffer. Die App vergleicht beides Schuss für Schuss: richtige Ansagen, mittlere Abweichung, Tendenz, angesagter und tatsächlicher Wert, und verfolgt deinen Fortschritt von Training zu Training. Alles bleibt in deinem Browser.</p><nav class="somm" aria-label="Inhalt"><p class="somm-t">Inhalt</p><ul><li><a href="#mein-training">Mein Training</a></li><li><a href="#schuss-fur-schuss">Schuss für Schuss</a></li><li><a href="#meine-trainings">Meine Trainings</a></li><li><a href="#so-funktioniert-es">So funktioniert es</a></li></ul></nav></div>
 <section class="first" id="an-seance">
 <div id="an">
 <div class="card">
@@ -163,7 +163,7 @@ html.mts-big #annonce-app #an .chart text{font-size:12px}
 </div>
 </div>
 <div class="card" id="anStats">
-<h2>Mein Training</h2>
+<h2 id="mein-training">Mein Training</h2>
 <div class="kpis" id="anKpi"></div>
 <div id="anBias"></div>
 <svg aria-label="Richtige Ansagen pro Block von 10 Schüssen" class="chart" id="anBars" role="img" viewbox="0 0 320 110"></svg>
@@ -178,17 +178,17 @@ html.mts-big #annonce-app #an .chart text{font-size:12px}
 </div>
 </div>
 <div class="card">
-<h2>Schuss für Schuss</h2>
+<h2 id="schuss-fur-schuss">Schuss für Schuss</h2>
 <div class="tblw"><table id="anTbl"><thead><tr><th>#</th><th>Ansage</th><th>Treffer</th><th>Abweichung</th><th>Urteil</th><th>Notiz</th></tr></thead><tbody></tbody></table></div>
 </div>
 <div class="card" id="an-hist">
-<h2>Meine Trainings</h2>
+<h2 id="meine-trainings">Meine Trainings</h2>
 <p class="muted">Der Prozentsatz richtiger Ansagen in jedem gespeicherten Training, auf der an diesem Tag gewählten Stufe.</p>
 <svg aria-label="Richtige Ansagen im Zeitverlauf" class="chart" id="anProg" role="img" viewbox="0 0 420 130"></svg>
 <div class="hist" id="anHist"></div>
 </div>
 <div class="card">
-<h2>So funktioniert es</h2>
+<h2 id="so-funktioniert-es">So funktioniert es</h2>
 <ol class="seq">
 <li><b>Wähle die Stufe</b>, auf der du bist: Beginne mit „hoch oder tief“ und gehe zur nächsten über, wenn 8 von 10 Ansagen richtig sind.</li>
 <li><b>Stelle die Genauigkeit ein</b> auf den Stufen 4 und 5: die Richtung (innerhalb von 3 Stunden, 2 Stunden, 1 Stunde, genaue Stunde) und den Ringwert (innerhalb von 3 Ringen, 2 Ringen, 1 Ring, genauer Wert). Verschärfe um eine Stufe, wenn 8 von 10 Ansagen richtig sind.</li>

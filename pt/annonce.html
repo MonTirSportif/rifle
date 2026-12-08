@@ -109,7 +109,7 @@ html.mts-big #annonce-app #an .arr{width:1.5em;height:1.5em;vertical-align:-.35e
 html.mts-big #annonce-app #an .hist div{font-size:0.92rem}
 html.mts-big #annonce-app #an .chart text{font-size:12px}
 @media print{#an button,#an .tags,#an select,#an input,#an .step{display:none!important}#an .card{break-inside:avoid;border:1px solid #999}#an .two{grid-template-columns:1fr 1fr}}
-</style><main class="view on" id="annonce-app" style="--acc:#e0601f"><div class="theme-head"><a class="back" href="index.html">← Voltar</a><div class="kicker">Ferramentas › Anúncio do tiro</div><h1>Anúncio do tiro</h1><p class="lead">Antes de olhar para o alvo, toque no sítio onde acha que o tiro foi parar e depois no impacto real. A aplicação compara-os tiro a tiro: anúncios certos, desvio médio, tendência, valor anunciado e valor real, e acompanha a sua progressão de uma sessão para a outra. Tudo fica no seu navegador.</p></div>
+</style><main class="view on" id="annonce-app" style="--acc:#e0601f"><div class="theme-head"><a class="back" href="index.html">← Voltar</a><div class="kicker">Ferramentas › Anúncio do tiro</div><h1>Anúncio do tiro</h1><p class="lead">Antes de olhar para o alvo, toque no sítio onde acha que o tiro foi parar e depois no impacto real. A aplicação compara-os tiro a tiro: anúncios certos, desvio médio, tendência, valor anunciado e valor real, e acompanha a sua progressão de uma sessão para a outra. Tudo fica no seu navegador.</p><nav class="somm" aria-label="Índice"><p class="somm-t">Índice</p><ul><li><a href="#a-minha-sessao">A minha sessão</a></li><li><a href="#tiro-a-tiro">Tiro a tiro</a></li><li><a href="#as-minhas-sessoes">As minhas sessões</a></li><li><a href="#como-utilizar">Como utilizar</a></li></ul></nav></div>
 <section class="first" id="an-seance">
 <div id="an">
 <div class="card">
@@ -174,7 +174,7 @@ html.mts-big #annonce-app #an .chart text{font-size:12px}
 </div>
 </div>
 <div class="card" id="anStats">
-<h2>A minha sessão</h2>
+<h2 id="a-minha-sessao">A minha sessão</h2>
 <div class="kpis" id="anKpi"></div>
 <div id="anBias"></div>
 <svg aria-label="Anúncios certos por bloco de 10 tiros" class="chart" id="anBars" role="img" viewbox="0 0 320 110"></svg>
@@ -189,17 +189,17 @@ html.mts-big #annonce-app #an .chart text{font-size:12px}
 </div>
 </div>
 <div class="card">
-<h2>Tiro a tiro</h2>
+<h2 id="tiro-a-tiro">Tiro a tiro</h2>
 <div class="tblw"><table id="anTbl"><thead><tr><th>#</th><th>Anúncio</th><th>Impacto</th><th>Desvio</th><th>Veredicto</th><th>Nota</th></tr></thead><tbody></tbody></table></div>
 </div>
 <div class="card" id="an-hist">
-<h2>As minhas sessões</h2>
+<h2 id="as-minhas-sessoes">As minhas sessões</h2>
 <p class="muted">A percentagem de anúncios certos em cada sessão guardada, na etapa escolhida nesse dia.</p>
 <svg aria-label="Anúncios certos ao longo do tempo" class="chart" id="anProg" role="img" viewbox="0 0 420 130"></svg>
 <div class="hist" id="anHist"></div>
 </div>
 <div class="card">
-<h2>Como utilizar</h2>
+<h2 id="como-utilizar">Como utilizar</h2>
 <ol class="seq">
 <li><b>Escolha a etapa</b> em que está: comece por «alto ou baixo» e passe à seguinte quando 8 anúncios em 10 estiverem certos.</li>
 <li><b>Defina a precisão</b> nas etapas 4 e 5: a direção (a menos de 3 horas, 2 horas, 1 hora, hora exata) e o valor do ponto (a menos de 3 pontos, 2 pontos, 1 ponto, valor exato). Aperte um nível quando 8 anúncios em 10 estiverem certos.</li>
