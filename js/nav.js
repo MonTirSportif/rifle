@@ -353,7 +353,9 @@ function MTS_L(fr, en) { return window.MTS_PT ? (window.MTS_PTD ? window.MTS_PTD
 (function () {
   var me = document.currentScript || document.querySelector('script[src*="js/nav.js"]');
   var base = me ? me.src.replace(/js\/nav\.js(\?.*)?$/, '') : '';
+  var GL = (document.documentElement.lang || 'fr').slice(0, 2);
   var S = [
+    ['guide', ({ fr: 'Le guide', en: 'The guide', de: 'Wegweiser', es: 'La guía', it: 'La guida', pt: 'O guia' })[GL] || 'Le guide', ({ fr: 'Toutes les pages de tous les sites', en: 'All the pages of all the sites', de: 'Alle Seiten aller Websites', es: 'Todas las páginas de todos los sitios', it: 'Tutte le pagine di tutti i siti', pt: 'Todas as páginas de todos os sites' })[GL] || 'Toutes les pages de tous les sites', 'picto-guide.png'],
     ['pistol', MTS_L('Pistolet', 'Pistol'), MTS_L('Pistolet ISSF', 'ISSF pistol (in French)'), 'picto-pistolet-fftir.png'],
     ['prep', MTS_L('Préparation', 'Preparation'), MTS_L('La préparation du tireur', 'Shooter preparation (in French)'), 'picto-prep.png'],
     ['rifle', MTS_L('Carabine', 'Rifle'), MTS_L('Carabine ISSF', 'ISSF rifle'), 'picto-carabine-fftir.png'],
@@ -402,7 +404,7 @@ function MTS_L(fr, en) { return window.MTS_PT ? (window.MTS_PTD ? window.MTS_PTD
     S.forEach(function (s) {
       var inner = '<img class="sw-ico" src="' + base + 'img/' + s[3] + '" alt=""><span>' + s[1] + '<small>' + s[2] + '</small></span>';
       h += s[0] === cur ? '<li><span class="cur" aria-current="true">' + inner + '<span class="ok" aria-hidden="true">✓</span></span></li>'
-                        : '<li><a href="https://' + s[0] + '.montirsportif.com/' + (window.MTS_PT ? (window.MTS_PT_SITES.test(s[0]) ? 'pt/' : /^(sq|rifle|pistol|prep)$/.test(s[0]) ? 'en/' : '') : window.MTS_IT ? (window.MTS_IT_SITES.test(s[0]) ? 'it/' : /^(sq|rifle|pistol|prep)$/.test(s[0]) ? 'en/' : '') : window.MTS_DE && /^(sq|rifle|pistol|prep)$/.test(s[0]) ? 'de/' : window.MTS_EN && /^(sq|rifle)$/.test(s[0]) ? window.MTS_DIR : '') + '">' + inner + '</a></li>';
+                        : '<li><a href="' + (s[0] === 'guide' ? 'https://guide.montirsportif.com/?lang=' + GL : 'https://' + s[0] + '.montirsportif.com/' + (window.MTS_PT ? (window.MTS_PT_SITES.test(s[0]) ? 'pt/' : /^(sq|rifle|pistol|prep)$/.test(s[0]) ? 'en/' : '') : window.MTS_IT ? (window.MTS_IT_SITES.test(s[0]) ? 'it/' : /^(sq|rifle|pistol|prep)$/.test(s[0]) ? 'en/' : '') : window.MTS_DE && /^(sq|rifle|pistol|prep)$/.test(s[0]) ? 'de/' : window.MTS_EN && /^(sq|rifle)$/.test(s[0]) ? window.MTS_DIR : '') ) + '">' + inner + '</a></li>';
     });
     dd.innerHTML = h + '</ul>';
     sw.dataset.dd = '1'; sw.parentNode.replaceChild(dd, sw);
