@@ -1,6 +1,6 @@
 /* MonTirSportif – site Carabine : fonctionnement hors connexion (application installable).
    À chaque modification importante du site, augmenter VERSION pour que les téléphones récupèrent la nouvelle version. */
-var VERSION = 'mts-rifle-2026-12-13-stab2';
+var VERSION = 'mts-rifle-2026-12-13-stab2-qcm';
 var PRECACHE = [
   "./",
   "img/icones.svg",
@@ -60,9 +60,9 @@ var PRECACHE = [
   "img/picto-thot.webp",
   "img/sportquantum.webp",
   "js/listen.js?v=20261207pt",
-  "js/nav.js?v=20261213stab",
-  "js/search.js?v=20261207pt",
-  "js/share.js?v=20261207pt",
+  "js/nav.js?v=20261213stabq14",
+  "js/search.js?v=20261207ptq14",
+  "js/share.js?v=20261207ptq14",
   "manifest.webmanifest"
 ];
 
