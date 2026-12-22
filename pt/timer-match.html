@@ -228,6 +228,8 @@ html.mts-big #tm .next{font-size:1.1rem}
 <div id="mts-footer-commun"><p class="foot-links"><a href="https://pistol.montirsportif.com/pt/mentions-legales.html">Informação legal</a> · <a href="https://pistol.montirsportif.com/pt/confidentialite.html">Privacidade e cookies</a></p></div>
 <script defer="" src="https://pistol.montirsportif.com/js/footer-commun.js"></script>
 </footer>
+<script src="../js/timer-commun.js?v=1"></script>
+<script>MTS_TIMER.init({ecran:'#tmScreen',boutons:'#tm .player',plein:0,couleurs:0,reseau:0,roles:{pause:'#tmGo'}});</script>
 <script src="../js/share.js?v=20261207ptq14"></script>
 <script>
 (function(){
@@ -356,13 +358,13 @@ function setGo(st){var b=$('tmGo'),lab=st==='pause'?'Pause':(st==='resume'?'Reto
 
 var steps=[],cur=-1,run=false,t0=0,acc=0,fired={},tick=null,wake=null;
 function speed(){return +cfg.s||1}
-function elapsed(){return acc+(run?(performance.now()-t0)/1000*speed():0)}
+function elapsed(){return acc+(run?(Date.now()-t0)/1000*speed():0)}
 function fmt(s){s=Math.max(0,Math.ceil(s-1e-6));var h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':'+String(m).padStart(2,'0'):String(m).padStart(2,'0'))+':'+String(x).padStart(2,'0')}
 function fmtD(s){if(s==null)return '—';if(s<60)return s+' s';var m=Math.floor(s/60),x=s%60;return m>=60?Math.floor(m/60)+' h '+String(m%60).padStart(2,'0'):m+' min'+(x?' '+x+' s':'')}
 function total(from){var t=0;for(var i=Math.max(0,from);i<steps.length;i++)t+=steps[i].d||0;return t}
 function enter(i,silent,carry){
   if(cur>=0&&steps[cur]&&steps[cur].lamp==='green'&&!silent)beep(440,.35); // fin du tir
-  cur=i;acc=0;t0=performance.now()-(carry||0)*1000/speed();fired={};
+  cur=i;acc=0;t0=Date.now()-(carry||0)*1000/speed();fired={};
   var s=steps[i];if(!s)return finish();
   if(!silent){if(s.v)say(s.v);if(s.beep)beep(880,.25);}
   draw(true);
@@ -377,12 +379,12 @@ function loop(){if(!run)return;var s=steps[cur];if(!s)return;var e=elapsed();
   if(s.d!=null&&e>=s.d){var c=e-s.d,k=cur+1;while(steps[k]&&steps[k].d!=null&&steps[k].d>0&&c>=steps[k].d&&!steps[k].end){c-=steps[k].d;k++}enter(k,false,c);return}
   draw(false);}
 var flashT=0,flashTxt='';
-function flash(t){flashTxt=t;flashT=performance.now()}
+function flash(t){flashTxt=t;flashT=Date.now()}
 function draw(full){var s=steps[cur];
   if(!s){return}
   var e=elapsed(),left=s.d==null?null:s.d-e;
   $('tmPhase').textContent=s.ph+(s.s?' · '+s.s:'');
-  $('tmCmd').textContent=(flashTxt&&performance.now()-flashT<6000/Math.min(speed(),3))?flashTxt:s.c;
+  $('tmCmd').textContent=(flashTxt&&Date.now()-flashT<6000/Math.min(speed(),3))?flashTxt:s.c;
   $('tmClock').textContent=left==null?'—:—':fmt(left);
   $('tmLamp').className='lamp'+(s.lamp?' '+s.lamp:'');$('tmLamp').textContent=s.lamp==='green'?'TIR':(s.lamp==='red'?'':'');
   $('tmBar').style.width=(s.d?Math.min(100,100*e/s.d):(s.d===0?100:0))+'%';
@@ -398,8 +400,8 @@ function wakeOn(){try{if(navigator.wakeLock&&!wake)navigator.wakeLock.request('s
 function releaseWake(){try{if(wake)wake.release()}catch(e){}wake=null}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&run)wakeOn()});
 function start(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){}
-  if(cur<0||cur>=steps.length||(steps[cur]&&steps[cur].end)){cur=-1;run=true;t0=performance.now();acc=0;enter(0)}
-  else{run=true;t0=performance.now();say('Reprise.');}
+  if(cur<0||cur>=steps.length||(steps[cur]&&steps[cur].end)){cur=-1;run=true;t0=Date.now();acc=0;enter(0)}
+  else{run=true;t0=Date.now();say('Reprise.');}
   setGo('pause');
   clearInterval(tick);tick=setInterval(loop,40);wakeOn();}
 function pauseIt(){acc=elapsed();run=false;clearInterval(tick);tick=null;releaseWake();if('speechSynthesis' in window)speechSynthesis.cancel();
@@ -437,7 +439,7 @@ $('tmFull').addEventListener('click',function(){setFocus(!focusOn)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&focusOn)setFocus(false)});
 function change(){var nd=$('tmD').value;if(nd!==cfg.d){cfg.d=nd;fillParts()}else cfg.p=$('tmP').value;cfg.c=$('tmC').value;cfg.b=$('tmB').value;cfg.s=$('tmS').value;cfg.voice=$('tmV').checked;cfg.bip=$('tmBip').checked;set('mts-timer-match-en',cfg)}
 ['tmD','tmP','tmC','tmB'].forEach(function(id){$(id).addEventListener('change',function(){if(run&&!confirm('Mudar esta regulação para a prova em curso. Continuar?')){syncForm();return}change();reset()})});
-['tmS','tmV','tmBip'].forEach(function(id){$(id).addEventListener('change',function(){if(id==='tmS'&&run){acc=elapsed();t0=performance.now()}change()})});
+['tmS','tmV','tmBip'].forEach(function(id){$(id).addEventListener('change',function(){if(id==='tmS'&&run){acc=elapsed();t0=Date.now()}change()})});
 document.addEventListener('keydown',function(e){if(e.target.closest('input,select,textarea'))return;if(e.code==='Space'){e.preventDefault();run?pauseIt():start()}});
 syncForm();reset();
 })();
