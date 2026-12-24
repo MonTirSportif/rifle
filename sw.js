@@ -1,6 +1,6 @@
 /* MonTirSportif – site Carabine : fonctionnement hors connexion (application installable).
    À chaque modification importante du site, augmenter VERSION pour que les téléphones récupèrent la nouvelle version. */
-var VERSION = 'mts-rifle-2026-12-24-sites-langue';
+var VERSION = 'mts-rifle-2026-12-24-mlaic';
 var PARTAGE = [
   "https://pistol.montirsportif.com/css/mts-commun.css",
   "https://pistol.montirsportif.com/js/footer-commun.js",
@@ -68,7 +68,7 @@ var PRECACHE = PARTAGE.concat([
   "img/picto-thot.webp",
   "img/sportquantum.webp",
   "js/listen.js?v=20261207pt",
-  "js/nav.js?v=20261224lang",
+  "js/nav.js?v=20261224mlaic",
   "js/search.js?v=20261207ptq14",
   "js/share.js?v=20261207ptq14",
   "manifest.webmanifest"
