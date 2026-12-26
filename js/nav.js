@@ -51,6 +51,7 @@ function MTS_L(fr, en) { return window.MTS_PT ? (window.MTS_PTD ? window.MTS_PTD
     'michel-bury.html': ['Michel Bury', 'index.html#lectures'],
     'securite.html': ['Sécurité', 'index.html'],
     'disciplines.html': ['Les épreuves', 'index.html'],
+    'precision-rifle.html': ["Le Precision Rifle", 'disciplines.html'],
     'epreuves/carabine-10m.html': ['Carabine 10 m', 'disciplines.html'],
     'epreuves/carabine-50m-couche.html': ['Carabine 50 m couché', 'disciplines.html'],
     'epreuves/carabine-50m-3x20.html': ['Carabine 3x20', 'disciplines.html'],
